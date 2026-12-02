@@ -27,8 +27,7 @@ Bot WhatsApp modular berbasis **Ourin-MD** dan **`@rexxhayanasi/elaina-baileys`*
 ## Fitur
 
 ### Downloader dan media
-TikTok, YouTube (video/audio), Instagram, Facebook, X/Twitter, dan situs yang didukung yt-dlp. Ada pencarian YouTube, pemutar audio, upload media ke hosting publik, serta command XNXX khusus premium.
-
+TikTok, YouTube (video/audio), Instagram, Facebook, X/Twitter, dan situs yang didukung yt-dlp. Ada pencarian YouTube, pemutar audio, upload media ke hosting publik
 ### Pencarian dan profil
 Cari di YouTube, TikTok, Instagram, Facebook, X, GitHub, atau web. Lihat profil publik TikTok, YouTube, X, GitHub, Facebook, dan Instagram.
 
@@ -82,7 +81,7 @@ npm run doctor
 ## Instalasi
 
 ```bash
-git clone https://github.com/<USERNAME>/Meon-Botz.git
+git clone https://github.com/Meon-XD/Meon-Botz.git
 cd Meon-Botz
 npm install
 cp .env.example .env
