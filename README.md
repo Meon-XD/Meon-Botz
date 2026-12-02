@@ -15,6 +15,7 @@ Bot WhatsApp modular berbasis **Ourin-MD** dan **`@rexxhayanasi/elaina-baileys`*
 - [Fitur](#fitur)
 - [Kebutuhan](#kebutuhan)
 - [Instalasi](#instalasi)
+- [Panduan instalasi lengkap](docs/INSTALL.md)
 - [Konfigurasi `.env`](#konfigurasi-env)
 - [Daftar command](#daftar-command)
 - [Clash of Clans](#clash-of-clans)
@@ -27,7 +28,8 @@ Bot WhatsApp modular berbasis **Ourin-MD** dan **`@rexxhayanasi/elaina-baileys`*
 ## Fitur
 
 ### Downloader dan media
-TikTok, YouTube (video/audio), Instagram, Facebook, X/Twitter, dan situs yang didukung yt-dlp. Ada pencarian YouTube, pemutar audio, upload media ke hosting publik
+TikTok, YouTube (video/audio), Instagram, Facebook, X/Twitter, dan situs yang didukung yt-dlp. Ada pencarian YouTube, pemutar audio, upload media ke hosting publik, serta command XNXX khusus premium.
+
 ### Pencarian dan profil
 Cari di YouTube, TikTok, Instagram, Facebook, X, GitHub, atau web. Lihat profil publik TikTok, YouTube, X, GitHub, Facebook, dan Instagram.
 
@@ -59,18 +61,23 @@ Berita resmi Minecraft otomatis, monitoring server, daftar player online, chat d
 
 Wajib:
 
-- Node.js **20+** dan npm
-- Akun WhatsApp untuk bot (pairing code)
+- **Node.js 20+** dan npm
+- **Git**
+- Akun WhatsApp untuk pairing code
 - Koneksi internet
 
-Disarankan/opsional:
+Sangat disarankan:
 
-- `ffmpeg` untuk stiker, audio, video, dan voice note
-- `python3` + `yt-dlp` untuk downloader YouTube
-- VPS Linux untuk operasi 24/7
-- JDK 17 + Maven hanya jika membangun plugin Minecraft dari source
-- IP publik dengan clan tag dan API token yang di-whitelist untuk Clash of Clans
-- Server Paper/Spigot 1.20+ untuk MeonMCBridge
+- **ffmpeg** — stiker, konversi audio/video, voice note, Brat, dll.
+- **python3** — menjalankan `bin/yt-dlp` bawaan repo untuk downloader YouTube
+- **yt-dlp** sistem (opsional, alternatif dari `bin/yt-dlp`)
+
+Opsional:
+
+- **VPS Linux** untuk operasi 24/7
+- **JDK 17 + Maven** jika membangun MeonMCBridge dari source
+- **Token Clash of Clans** dengan IP publik bot yang di-whitelist
+- **Server Paper/Spigot 1.20+** untuk MeonMCBridge
 
 Cek kesiapan environment:
 
@@ -80,14 +87,51 @@ npm run doctor
 
 ## Instalasi
 
+Panduan lengkap termasuk Termux, Linux/VPS, Docker, update, backup, dan troubleshooting ada di [`docs/INSTALL.md`](docs/INSTALL.md).
+
+### Linux / Ubuntu / Debian / VPS
+
 ```bash
+sudo apt update
+sudo apt install -y git curl ffmpeg python3
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
 git clone https://github.com/Meon-XD/Meon-Botz.git
 cd Meon-Botz
 npm install
 cp .env.example .env
 nano .env
+npm run doctor
 npm start
 ```
+
+> Jika Node.js bawaan distro sudah >= 20, paket `nodejs npm` dari distro bisa dipakai.
+
+### Termux (Android)
+
+```bash
+pkg update && pkg upgrade -y
+pkg install -y nodejs-lts git ffmpeg python
+git clone https://github.com/Meon-XD/Meon-Botz.git
+cd Meon-Botz
+npm install --omit=optional
+cp .env.example .env
+nano .env
+npm run doctor
+npm start
+```
+
+Catatan Termux:
+
+- Pastikan `node -v` menampilkan **v20+**.
+- `ffmpeg` wajib untuk fitur stiker/audio/video.
+- Repo sudah menyertakan `bin/yt-dlp`; `python` dipakai untuk menjalankannya jika `yt-dlp` sistem tidak tersedia. Bisa juga pasang `pkg install -y yt-dlp`.
+- Jika `npm install` gagal karena paket native, coba `pkg install -y clang make pkg-config` lalu ulangi `npm install --omit=optional`.
+- Untuk jalan lama, gunakan `tmux`/`screen`; VPS tetap lebih stabil untuk 24/7.
+- Simpan folder `sesi/` dan `.env` dengan aman; jangan di-backup ke repo publik.
+
+### Pairing dan sesi
 
 Saat pertama dijalankan tanpa sesi, bot meminta **pairing code** untuk `BOT_NUMBER`. Setelah tersambung, kredensial disimpan di `sesi/` dan pairing tidak diminta lagi.
 
