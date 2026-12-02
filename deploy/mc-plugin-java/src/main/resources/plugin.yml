@@ -3,21 +3,21 @@ version: 2.2.0
 main: id.meon.mcbridge.MeonMCBridge
 api-version: '1.20'
 author: MeonRDT
-description: Bridge event dan command Minecraft ke bot WhatsApp Meon
+description: Bridges Minecraft events and commands to the Meon WhatsApp bot
 commands:
   meonbridge:
-    description: Kelola Meon MC Bridge
+    description: Manage Meon MC Bridge
     usage: /meonbridge <status|reload|test>
     permission: meonbridge.admin
   wa:
-    description: Kirim pesan ke WhatsApp dari dalam game
-    usage: /wa <pesan>
+    description: Send a message to WhatsApp from in-game
+    usage: /wa <message>
     aliases: [meonwa, wapesan]
     permission: meonbridge.wa
 permissions:
   meonbridge.admin:
-    description: Akses command Meon MC Bridge
+    description: Access Meon MC Bridge commands
     default: op
   meonbridge.wa:
-    description: Izinkan player mengirim pesan ke WhatsApp
+    description: Allow players to send messages to WhatsApp
     default: true

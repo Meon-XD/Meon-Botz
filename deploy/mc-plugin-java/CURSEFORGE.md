@@ -1,99 +1,99 @@
 # MeonMCBridge
 
-**Hubungkan server Minecraft Paper/Spigot ke bot WhatsApp Meon.**
+**Connect a Paper/Spigot Minecraft server to the Meon WhatsApp bot.**
 
-MeonMCBridge mengirim notifikasi join/leave, status server, daftar player, dan chat ke WhatsApp. Dari WhatsApp, owner dapat memantau server, membalas player, dan menjalankan command console.
+MeonMCBridge sends join/leave notifications, server status, player lists, and chat to WhatsApp. From WhatsApp, the owner can monitor the server, reply to players, and run console commands.
 
-- Versi: **2.2.0**
+- Version: **2.2.0**
 - Minecraft: **Paper/Spigot 1.20+**
 - Java: **17+**
-- Link CurseForge: **<LINK_CURSEFORGE_ANDA>**
+- CurseForge: **<YOUR_CURSEFORGE_LINK>**
 
-> **Penting:** plugin ini membutuhkan **bot Meon** yang berjalan dan dapat diakses dari server Minecraft. Plugin tidak berdiri sendiri.
+> **Important:** this plugin requires a running **Meon bot** that the Minecraft server can reach. The plugin does not work standalone.
 
-## Fitur
+## Features
 
-### Notifikasi pemain
-- Join dan leave dengan nama, UUID, platform, device, versi, world, koordinat, ping, dan durasi sesi.
-- Format notifikasi rapi untuk grup WhatsApp.
-- Duplikat event dalam 5 menit diabaikan.
+### Player notifications
+- Join and leave events with name, UUID, platform, device, version, world, coordinates, ping, and session duration.
+- Clean notification formatting for WhatsApp groups.
+- Duplicate events within 5 minutes are ignored.
 
-### Monitoring server
-- Heartbeat otomatis, maksimal setiap 60 detik.
-- Status online/offline/starting/stopping/error.
-- Daftar player online: nama, world, koordinat, ping, health, dan game mode.
-- Statistik bridge dan antrean command.
+### Server monitoring
+- Automatic heartbeat, at most every 60 seconds.
+- Online/offline/starting/stopping/error status.
+- Online player list: name, world, coordinates, ping, health, and game mode.
+- Bridge statistics and command queue.
 
-### Chat dua arah
-- Dari WhatsApp ke player: `.server reply <nama> <pesan>`.
-- Dari dalam game ke WhatsApp: `/wa <pesan>`.
-- Owner dapat mengaktifkan/mematikan pesan player.
+### Two-way chat
+- From WhatsApp to a player: `.server reply <name> <message>`.
+- From in-game to WhatsApp: `/wa <message>`.
+- Owners can enable or disable player messages.
 
-### Command console dari WhatsApp
-- `.server cmd <perintah>` menjalankan command sebagai console.
-- Hasil command dan output dikirim kembali ke WhatsApp.
-- Output dibatasi agar aman untuk chat.
+### Console commands from WhatsApp
+- `.server cmd <command>` runs a command as the console.
+- Command results and output are sent back to WhatsApp.
+- Output is bounded to stay safe for chat.
 
-### Panel grup
-- Nama grup WhatsApp dapat menampilkan status server dan jumlah player.
-- Notifikasi join/leave dapat diaktifkan per grup.
-- Grup tujuan dapat diatur dari WhatsApp.
+### Group panel
+- The WhatsApp group name can show server status and player count.
+- Join/leave notifications can be enabled per group.
+- The target group can be set from WhatsApp.
 
-### Keamanan
-- Token bridge wajib.
-- HMAC-SHA256 opsional untuk semua request POST.
-- Timestamp dengan toleransi ±5 menit.
-- Rate limit per IP.
-- Token dapat diganti dari config atau command.
+### Security
+- Bridge token is required.
+- Optional HMAC-SHA256 for every POST request.
+- Timestamp tolerance of ±5 minutes.
+- Per-IP rate limiting.
+- Token can be changed from config or command.
 
-## Kebutuhan
+## Requirements
 
-- Server **Paper** atau **Spigot 1.20+**
+- **Paper** or **Spigot 1.20+** server
 - **Java 17+**
-- Bot Meon dengan MC Bridge aktif
-- Port bridge bot dapat dijangkau dari server Minecraft
-- `MC_BRIDGE_TOKEN` dari bot
-- Opsional: `MC_BRIDGE_SECRET` untuk HMAC
+- Meon bot with MC Bridge enabled
+- Bot bridge port reachable from the Minecraft server
+- `MC_BRIDGE_TOKEN` from the bot
+- Optional: `MC_BRIDGE_SECRET` for HMAC
 
-## Instalasi
+## Installation
 
-1. Unduh `MeonMCBridge-2.2.0.jar` dari **<LINK_CURSEFORGE_ANDA>**.
-2. Letakkan JAR di folder `plugins/` server.
-3. Restart server.
-4. Buka `plugins/MeonMCBridge/config.yml`.
-5. Isi `bot-url` dan `token`.
-6. Jalankan `/meonbridge reload`.
-7. Cek `/meonbridge status`.
-8. Dari WhatsApp owner, jalankan `.server group` di grup tujuan.
-9. Tes dengan `.server test join`.
+1. Download `MeonMCBridge-2.2.0.jar` from **<YOUR_CURSEFORGE_LINK>**.
+2. Place the JAR in the server's `plugins/` folder.
+3. Restart the server.
+4. Open `plugins/MeonMCBridge/config.yml`.
+5. Set `bot-url` and `token`.
+6. Run `/meonbridge reload`.
+7. Check `/meonbridge status`.
+8. From the owner's WhatsApp chat, run `.server group` in the target group.
+9. Test with `.server test join`.
 
-### Mengambil token
+### Get the token
 
-Di chat pribadi owner:
+In the owner's private chat:
 
 ```text
 .server token show
 ```
 
-Salin token ke `config.yml`:
+Copy the token into `config.yml`:
 
 ```yaml
-token: "TOKEN_DARI_BOT"
+token: "TOKEN_FROM_BOT"
 ```
 
-Atau kirim dari konsol server:
+Or set it from the server console:
 
 ```text
 /meonbridge token <token>
 ```
 
-Jangan bagikan token ke siapa pun.
+Never share the token with anyone.
 
-## Konfigurasi
+## Configuration
 
 ```yaml
-bot-url: "http://IP_VM_ANDA:3000"
-token: "TOKEN_DARI_BOT"
+bot-url: "http://YOUR_VM_IP:3000"
+token: "TOKEN_FROM_BOT"
 secret: ""
 
 server-name: "Minecraft Server"
@@ -109,43 +109,43 @@ http-timeout-seconds: 10
 debug: false
 ```
 
-| Key | Fungsi |
+| Key | Purpose |
 | --- | --- |
-| `bot-url` | URL bridge bot, tanpa trailing slash |
-| `token` | Token wajib, sama dengan `MC_BRIDGE_TOKEN` |
-| `secret` | Opsional, aktifkan HMAC-SHA256 |
-| `server-name` | Nama server di notifikasi |
-| `heartbeat-seconds` | Interval heartbeat, maksimal 60 |
-| `poll-seconds` | Interval polling command |
-| `send-join` | Kirim notifikasi join |
-| `send-leave` | Kirim notifikasi leave |
-| `send-player-list` | Kirim daftar player di heartbeat |
-| `allow-player-messages` | Izinkan `/wa` dari player |
-| `http-timeout-seconds` | Timeout request ke bot |
-| `debug` | Log detail ke console |
+| `bot-url` | Bot bridge URL, without a trailing slash |
+| `token` | Required token; must match `MC_BRIDGE_TOKEN` |
+| `secret` | Optional; enables HMAC-SHA256 |
+| `server-name` | Server name in notifications |
+| `heartbeat-seconds` | Heartbeat interval; maximum 60 |
+| `poll-seconds` | Command polling interval |
+| `send-join` | Send join notifications |
+| `send-leave` | Send leave notifications |
+| `send-player-list` | Send the player list with each heartbeat |
+| `allow-player-messages` | Allow `/wa` from players |
+| `http-timeout-seconds` | Request timeout to the bot |
+| `debug` | Log detailed messages to the console |
 
-## Command plugin
+## Plugin commands
 
-| Command | Fungsi | Permission |
+| Command | Purpose | Permission |
 | --- | --- | --- |
-| `/meonbridge status` | Status URL, token, HMAC, heartbeat, player | `meonbridge.admin` |
+| `/meonbridge status` | Show URL, token, HMAC, heartbeat, and players | `meonbridge.admin` |
 | `/meonbridge reload` | Reload config | `meonbridge.admin` |
-| `/meonbridge test` | Kirim event join palsu | `meonbridge.admin` |
-| `/meonbridge ping` | Tes koneksi ke bot | `meonbridge.admin` |
-| `/meonbridge token <token>` | Simpan token | `meonbridge.admin` |
-| `/meonbridge url <url>` | Simpan URL bot | `meonbridge.admin` |
-| `/wa <pesan>` | Kirim pesan ke WhatsApp | `meonbridge.wa` |
+| `/meonbridge test` | Send a fake join event | `meonbridge.admin` |
+| `/meonbridge ping` | Test the connection to the bot | `meonbridge.admin` |
+| `/meonbridge token <token>` | Save the token | `meonbridge.admin` |
+| `/meonbridge url <url>` | Save the bot URL | `meonbridge.admin` |
+| `/wa <message>` | Send a message to WhatsApp | `meonbridge.wa` |
 
-`meonbridge.admin` default op. `meonbridge.wa` default true.
+`meonbridge.admin` defaults to op. `meonbridge.wa` defaults to true.
 
-## Command dari WhatsApp
+## Commands from WhatsApp
 
-Contoh command yang tersedia di bot:
+Examples of available bot commands:
 
 ```text
 .server status
 .server players
-.server reply Steve Halo dari WhatsApp
+.server reply Steve Hello from WhatsApp
 .server chat on
 .server count on
 .server cmd list
@@ -161,81 +161,81 @@ Contoh command yang tersedia di bot:
 .server test join
 ```
 
-## Endpoint bridge
+## Bridge endpoints
 
-| Method | Path | Fungsi |
+| Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/health` | Health check tanpa token |
-| `POST` | `/api/minecraft/event` | Event join/leave/status/player message |
-| `GET` | `/api/minecraft/commands` | Polling command |
-| `POST` | `/api/minecraft/command-result` | Hasil command |
-| `GET` | `/api/minecraft/status` | Status dan statistik (auth) |
+| `GET` | `/health` | Health check without a token |
+| `POST` | `/api/minecraft/event` | Join/leave/status/player message events |
+| `GET` | `/api/minecraft/commands` | Command polling |
+| `POST` | `/api/minecraft/command-result` | Command results |
+| `GET` | `/api/minecraft/status` | Status and statistics (authenticated) |
 
-Semua endpoint kecuali `/health` dan `/` membutuhkan:
+Every endpoint except `/health` and `/` requires:
 
 ```http
 Authorization: Bearer <token>
 ```
 
-atau:
+or:
 
 ```http
 X-MC-Token: <token>
 ```
 
-Jika `secret` diisi, request POST wajib menyertakan:
+If `secret` is set, POST requests must include:
 
 ```http
 X-MC-Timestamp: <unix-ms>
 X-MC-Signature: <hmac-sha256>
 ```
 
-Signature dihitung dari:
+The signature is computed from:
 
 ```text
 HMAC-SHA256(secret, timestamp + "." + rawBody)
 ```
 
-## Data yang dikirim
+## Data sent by the plugin
 
-Saat fitur aktif, plugin dapat mengirim:
+When features are enabled, the plugin may send:
 
-- Nama dan UUID player
-- Platform, device, dan versi Minecraft
-- Nama world, koordinat, ping, health, game mode
-- Waktu join/leave dan durasi sesi
-- Pesan `/wa`
-- Status server dan daftar player
-- Output command console yang diminta lewat WhatsApp
+- Player name and UUID
+- Platform, device, and Minecraft version
+- World name, coordinates, ping, health, and game mode
+- Join/leave time and session duration
+- `/wa` messages
+- Server status and online player list
+- Console command output requested from WhatsApp
 
-Data hanya dikirim ke `bot-url` yang dikonfigurasi. Admin server bertanggung jawab memberi tahu player jika fitur chat/telemetri diaktifkan.
+Data is sent only to the configured `bot-url`. Server administrators are responsible for informing players when chat/telemetry features are enabled.
 
-## Kompatibilitas
+## Compatibility
 
 - Paper/Spigot API 1.20.4, Java 17.
-- Untuk versi Minecraft lain, ubah `paper-api` di `pom.xml` lalu build ulang.
-- Gson disediakan server, tidak di-bundle.
-- Tidak memakai database eksternal.
+- For other Minecraft versions, change `paper-api` in `pom.xml` and rebuild.
+- Gson is provided by the server and is not bundled.
+- No external database.
 
 ## Troubleshooting
 
-| Gejala | Penyebab umum |
+| Symptom | Common cause |
 | --- | --- |
-| HTTP 401 | Token plugin berbeda dari `MC_BRIDGE_TOKEN` |
-| HTTP 401 saat HMAC aktif | `secret` berbeda atau timestamp > 5 menit |
-| HTTP 429 | Rate limit; naikkan `MC_BRIDGE_RATE_LIMIT` |
-| Join/leave tidak masuk | `send-join`/`send-leave` false atau `.server join off` |
-| Command tidak dieksekusi | Plugin offline; cek heartbeat dan `bot-url` |
-| Output command kosong | Command menulis langsung ke console, bukan ke sender |
-| `/wa` ditolak | `allow-player-messages: false` atau bukan player |
-| Heartbeat terputus | Port tertutup firewall atau bot mati |
+| HTTP 401 | Plugin token differs from `MC_BRIDGE_TOKEN` |
+| HTTP 401 with HMAC enabled | `secret` differs or timestamp is older than 5 minutes |
+| HTTP 429 | Rate limit; increase `MC_BRIDGE_RATE_LIMIT` |
+| Join/leave events missing | `send-join`/`send-leave` is false or `.server join off` was used |
+| Command not executed | Plugin offline; check the heartbeat and `bot-url` |
+| Empty command output | The command writes directly to the console, not to the sender |
+| `/wa` rejected | `allow-player-messages: false` or the sender is not a player |
+| Heartbeat interrupted | Firewall port is closed or the bot is offline |
 
-## Dukungan
+## Support
 
-- Bot Meon: **<LINK_REPO_BOT_MEON>**
-- Dokumentasi API: **<LINK_DOKUMENTASI_API>**
-- CurseForge: **<LINK_CURSEFORGE_ANDA>**
+- Meon bot: **https://github.com/Meon-XD/Meon-Botz**
+- API documentation: **https://github.com/Meon-XD/Meon-Botz/blob/main/docs/MC_BRIDGE_API.md**
+- CurseForge: **<YOUR_CURSEFORGE_LINK>**
 
 ---
 
-**MeonMCBridge 2.2.0** — dibuat oleh **MeonRDT** untuk server Paper/Spigot 1.20+.
+**MeonMCBridge 2.2.0** — made by **MeonRDT** for Paper/Spigot 1.20+ servers.

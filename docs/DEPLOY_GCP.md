@@ -1,29 +1,29 @@
-# Deploy Meon Bot ke Google Cloud (e2-micro Always Free)
+# Deploy Meon Bot to Google Cloud (e2-micro Always Free)
 
-Panduan ini memakai **Compute Engine e2-micro** di region Always Free
-(`us-central1`, `us-west1`, atau `us-east1`), bukan Cloud Run, karena bot
-WhatsApp butuh proses yang hidup terus dan folder sesi yang persisten.
+This guide uses a **Compute Engine e2-micro** in an Always Free region
+(`us-central1`, `us-west1`, or `us-east1`), not Cloud Run, because a WhatsApp
+bot needs a long-running process and a persistent session folder.
 
-> Catatan penting: bot WhatsApp berbasis Baileys **tidak cocok** untuk Cloud Run,
-> App Engine, atau Cloud Functions. Instance serverless bisa restart kapan saja,
-> sehingga sesi WhatsApp hilang dan pairing harus diulang.
+> Important: a Baileys-based WhatsApp bot is **not suitable** for Cloud Run,
+> App Engine, or Cloud Functions. Serverless instances can restart at any time,
+> which loses the WhatsApp session and requires pairing again.
 
 ---
 
-## 1. Prasyarat
+## 1. Prerequisites
 
-- Akun Google Cloud dengan **billing aktif** (free tier tetap butuh kartu).
-- `gcloud` CLI sudah login: `gcloud auth login`.
-- Project ID GCP.
-- IP publik server Minecraft (untuk membatasi firewall bridge).
+- A Google Cloud account with **active billing** (the free tier still requires a card).
+- The `gcloud` CLI is logged in: `gcloud auth login`.
+- A GCP project ID.
+- The Minecraft server's public IP (to restrict the bridge firewall).
 
-### Kalau kamu memakai Termux (Android)
+### If you use Termux (Android)
 
-Google Cloud SDK tidak resmi mendukung Termux/ARM. Cara paling praktis:
+Google Cloud SDK does not officially support Termux/ARM. The most practical way:
 
-1. Buka **Cloud Shell**: <https://shell.cloud.google.com> (gratis, sudah ada gcloud).
-2. Upload folder project (menu **Upload** di Cloud Shell, atau drag-and-drop zip).
-3. Extract lalu jalankan script deploy dari sana:
+1. Open **Cloud Shell**: <https://shell.cloud.google.com> (free, gcloud is preinstalled).
+2. Upload the project folder (use the **Upload** menu in Cloud Shell, or drag-and-drop a zip).
+3. Extract it and run the deploy script from there:
 
 ```bash
 unzip bot.zip -d bot
@@ -31,105 +31,106 @@ cd bot
 bash deploy/gcp/deploy.sh
 ```
 
-Cloud Shell sudah terautentikasi dengan akun Google kamu, jadi tidak perlu
-`gcloud auth login` lagi.
+Cloud Shell is already authenticated with your Google account, so you do not need
+to run `gcloud auth login` again.
 
-### Kalau kamu memakai PC/Linux/WSL
+### If you use a PC/Linux/WSL
 
 ```bash
 gcloud auth login
-gcloud config set project PROJECT_ID_KAMU
+gcloud config set project YOUR_PROJECT_ID
 ```
 
 ---
 
-## 2. Isi konfigurasi deploy
+## 2. Fill in the deploy configuration
 
 ```bash
 cp deploy/gcp/config.env.example deploy/gcp/config.env
 nano deploy/gcp/config.env
 ```
 
-Wajib diisi:
+Required:
 
-| Variabel | Contoh | Keterangan |
+| Variable | Example | Description |
 |---|---|---|
-| `PROJECT_ID` | `meon-bot-123456` | ID project GCP |
-| `MC_SERVER_CIDR` | `203.0.113.10/32` | IP server Minecraft yang boleh akses bridge |
-| `BRIDGE_PORT` | `3000` | Port HTTP bridge |
-| `REGION` / `ZONE` | `us-central1` / `us-central1-a` | Harus region Always Free |
+| `PROJECT_ID` | `meon-bot-123456` | GCP project ID |
+| `MC_SERVER_CIDR` | `203.0.113.10/32` | Minecraft server IP allowed to access the bridge |
+| `BRIDGE_PORT` | `3000` | Bridge HTTP port |
+| `REGION` / `ZONE` | `us-central1` / `us-central1-a` | Must be an Always Free region |
 
-`SSH_SOURCE_CIDR` dibiarkan `35.235.240.0/20` agar SSH hanya lewat IAP
-(tidak membuka port 22 ke internet).
+Leave `SSH_SOURCE_CIDR` at `35.235.240.0/20` so SSH only works through IAP
+(port 22 is not opened to the internet).
 
 ---
 
-## 3. Jalankan deploy
+## 3. Run the deploy
 
 ```bash
 bash deploy/gcp/deploy.sh
 ```
 
-Script akan:
+The script will:
 
-1. Mengaktifkan API Compute + IAP.
-2. Membuat static IP.
-3. Membuat firewall:
-   - SSH hanya dari IAP.
-   - Port bridge hanya dari `MC_SERVER_CIDR`.
-4. Membuat VM `e2-micro`, disk 30GB `pd-standard`, Debian 12.
-5. Upload project (tanpa `node_modules`, `sesi`, `storage`, `backups`, `tmp`).
-6. Install Node.js 22, ffmpeg, python3, tini, tmux.
-7. Membuat user sistem `meon`, `/etc/meon-bot.env`, dan service systemd
-   `meon-bot`.
-8. Menjalankan bot dan menampilkan ringkasan.
+1. Enable the Compute and IAP APIs.
+2. Create a static IP.
+3. Create firewall rules:
+   - SSH only from IAP.
+   - Bridge port only from `MC_SERVER_CIDR`.
+4. Create an `e2-micro` VM with a 30GB `pd-standard` disk and Debian 12.
+5. Upload the project (without `node_modules`, `sesi`, `storage`, `backups`, `tmp`).
+6. Install Node.js 22, ffmpeg, python3, tini, and tmux.
+7. Create the `meon` system user, `/etc/meon-bot.env`, and the `meon-bot`
+   systemd service.
+8. Start the bot and print a summary.
 
-Token bridge dibuat otomatis dan disimpan di `/etc/meon-bot.env` (mode 600).
+The bridge token is generated automatically and stored in `/etc/meon-bot.env`
+(mode 600).
 
 ---
 
-## 4. Pairing WhatsApp
+## 4. WhatsApp pairing
 
-Setelah service berjalan, lihat log:
+After the service starts, view the logs:
 
 ```bash
 gcloud compute ssh meon-bot --zone=us-central1-a --tunnel-through-iap \
   --command "sudo journalctl -u meon-bot -f"
 ```
 
-Cari baris **pairing code**. Lalu di WhatsApp:
+Look for the **pairing code** line. Then in WhatsApp:
 
-**Perangkat tertaut → Tautkan perangkat → Tautkan dengan nomor telepon**.
+**Linked devices → Link a device → Link with phone number instead**.
 
-Masukkan kode tersebut. Setelah tersambung, sesi tersimpan di
-`/opt/meon-bot/sesi` dan tidak perlu pairing ulang.
+Enter the code. Once connected, the session is stored in
+`/opt/meon-bot/sesi` and pairing is not needed again.
 
-> Jangan menjalankan bot yang sama di HP dan di VM bersamaan. Dua instance
-> dengan sesi yang sama akan memicu status `440` (session conflict).
+> Do not run the same bot on your phone and the VM at the same time. Two instances
+> with the same session will trigger status `440` (session conflict).
 
 ---
 
-## 5. Ambil token untuk plugin Minecraft
+## 5. Get the token for the Minecraft plugin
 
 ```bash
 gcloud compute ssh meon-bot --zone=us-central1-a --tunnel-through-iap \
   --command "sudo grep MC_BRIDGE_TOKEN /etc/meon-bot.env"
 ```
 
-Masukkan token itu ke `config.yml` plugin Minecraft (lihat
-`deploy/mc-plugin-java/`), beserta URL:
+Put that token into the Minecraft plugin's `config.yml` (see
+`deploy/mc-plugin-java/`), along with the URL:
 
 ```text
-http://IP_PUBLIK_VM:3000
+http://VM_PUBLIC_IP:3000
 ```
 
-Cek bridge dari luar:
+Check the bridge from outside:
 
 ```bash
-curl http://IP_PUBLIK_VM:3000/health
+curl http://VM_PUBLIC_IP:3000/health
 ```
 
-Health check tidak butuh token, tetapi endpoint event/command butuh header:
+The health check does not need a token, but event/command endpoints need the header:
 
 ```text
 Authorization: Bearer TOKEN
@@ -137,102 +138,118 @@ Authorization: Bearer TOKEN
 
 ---
 
-## 6. Konfigurasi tambahan (opsional)
+## 6. Additional configuration (optional)
 
-Edit `/etc/meon-bot.env` di VM:
+Edit `/etc/meon-bot.env` on the VM:
 
 ```bash
 sudo nano /etc/meon-bot.env
 sudo systemctl restart meon-bot
 ```
 
-| Variabel | Fungsi |
+| Variable | Purpose |
 |---|---|
-| `MC_PUBLIC_URL` | URL publik yang ditampilkan di `.server endpoint` |
-| `MC_BRIDGE_SECRET` | Aktifkan HMAC-SHA256 untuk request POST |
-| `MC_BRIDGE_RATE_LIMIT` | Maksimal request per IP per menit (default 180) |
-| `MC_BRIDGE_PORT` | Port bridge (default `PORT` atau 3000) |
+| `MC_PUBLIC_URL` | Public URL shown by `.server endpoint` |
+| `MC_BRIDGE_SECRET` | Enable HMAC-SHA256 for POST requests |
+| `MC_BRIDGE_RATE_LIMIT` | Maximum requests per IP per minute (default 180) |
+| `MC_BRIDGE_PORT` | Bridge port (default `PORT` or 3000) |
 
-Kalau `MC_BRIDGE_SECRET` diisi, plugin Minecraft juga harus mengisi `secret`
-yang sama. Tanpa secret, autentikasi cukup token Bearer.
+If `MC_BRIDGE_SECRET` is set, the Minecraft plugin must set the same `secret`.
+Without a secret, Bearer token authentication is enough.
 
 ---
 
-## 7. Update kode
+## 7. Update the code
 
-Dari mesin yang punya akses `gcloud`:
+From a machine with `gcloud` access:
 
 ```bash
 bash deploy/gcp/update.sh
 ```
 
-Atau paksa install ulang paket sistem (jarang perlu):
+Or force a full reinstall of system packages (rarely needed):
 
 ```bash
 bash deploy/gcp/sync.sh --full
 ```
 
-Update **tidak** menghapus `sesi/`, database, backup, atau token.
+Updates do **not** delete `sesi/`, the database, backups, or tokens.
 
 ---
 
-## 8. Perintah operasional
+## 8. Operational commands
+
+Service status:
 
 ```bash
-# status service
 gcloud compute ssh meon-bot --zone=us-central1-a --tunnel-through-iap \
   --command "sudo systemctl status meon-bot --no-pager"
+```
 
-# log realtime
+Realtime logs:
+
+```bash
 gcloud compute ssh meon-bot --zone=us-central1-a --tunnel-through-iap \
   --command "sudo journalctl -u meon-bot -f"
+```
 
-# restart
+Restart:
+
+```bash
 gcloud compute ssh meon-bot --zone=us-central1-a --tunnel-through-iap \
   --command "sudo systemctl restart meon-bot"
+```
 
-# disk & RAM
+Disk and RAM:
+
+```bash
 gcloud compute ssh meon-bot --zone=us-central1-a --tunnel-through-iap \
   --command "df -h / && free -h"
 ```
 
 ---
 
-## 9. Biaya dan batas Always Free
+## 9. Cost and Always Free limits
 
-- `e2-micro` gratis di `us-central1`, `us-west1`, `us-east1`.
-- Disk `pd-standard` sampai 30GB gratis.
-- Egress gratis 1GB/bulan dari North America (di luar China/Australia).
-- Static IP gratis **selama menempel pada VM yang berjalan**. Kalau VM dimatikan
-  atau dihapus, lepaskan IP agar tidak ditagih:
+- `e2-micro` is free in `us-central1`, `us-west1`, and `us-east1`.
+- Up to 30GB of `pd-standard` disk is free.
+- 1GB/month egress is free from North America (excluding China/Australia).
+- A static IP is free **while attached to a running VM**. If the VM is stopped
+  or deleted, release the IP to avoid billing:
   `gcloud compute addresses delete meon-bot-ip --region=us-central1`.
 
-Pasang budget alert di **Billing → Budgets & alerts** supaya tidak kaget.
+Set a budget alert in **Billing → Budgets & alerts** to avoid surprises.
 
 ---
 
 ## 10. Troubleshooting
 
-**Service restart terus**
+**The service keeps restarting**
+
 ```bash
 sudo journalctl -u meon-bot -n 100 --no-pager
 ```
-Biasanya `.env` kurang, `npm ci` gagal, atau sesi korup.
+
+Usually caused by a missing `.env` value, a failed `npm ci`, or a corrupt session.
 
 **Status 440 / session conflict**
-Hentikan instance lain yang memakai folder sesi sama. Di VM:
-`sudo systemctl stop meon-bot`, lalu jalankan ulang setelah instance lain mati.
 
-**Pairing code tidak muncul**
-Pastikan `BOT_NUMBER` terisi di `.env`, lalu restart service. Cek log.
+Stop any other instance using the same session folder. On the VM:
+`sudo systemctl stop meon-bot`, then start it again after the other instance is stopped.
 
-**Plugin Minecraft tidak bisa connect**
-- Pastikan `MC_SERVER_CIDR` benar.
-- Cek `curl http://IP_VM:3000/health` dari server Minecraft.
-- Pastikan token sama dengan fingerprint di `.server token`.
-- Kalau pakai HMAC, timestamp dan signature harus dikirim.
+**Pairing code does not appear**
 
-**Bot tidak mengirim notifikasi join/leave**
-- `.server group` di grup tujuan.
-- `.server join on` dan `.server leave on`.
-- Cek `.server stats` untuk melihat event masuk dan error terakhir.
+Make sure `BOT_NUMBER` is set in `.env`, then restart the service and check the logs.
+
+**The Minecraft plugin cannot connect**
+
+- Make sure `MC_SERVER_CIDR` is correct.
+- Check `curl http://VM_IP:3000/health` from the Minecraft server.
+- Make sure the token matches the fingerprint in `.server token`.
+- If HMAC is enabled, the timestamp and signature must be sent.
+
+**The bot does not send join/leave notifications**
+
+- Run `.server group` in the target group.
+- Run `.server join on` and `.server leave on`.
+- Check `.server stats` for incoming events and the latest error.

@@ -1,6 +1,6 @@
 # Changelog
 
-Semua perubahan penting pada OurinAI akan dicatat di file ini.
+All notable changes to OurinAI are recorded in this file.
 
 ---
 
@@ -8,141 +8,143 @@ Semua perubahan penting pada OurinAI akan dicatat di file ini.
 
 ### MC Bridge v2
 
-- Autentikasi token Bearer + opsi HMAC-SHA256 (`MC_BRIDGE_SECRET`).
-- Rate limit per IP (`MC_BRIDGE_RATE_LIMIT`), dedupe event berbasis `id`.
-- Retry command otomatis maksimal 3 kali bila plugin tidak mengirim hasil.
-- Event join/leave kini mendukung `world`, koordinat, ping, dan durasi sesi
-  otomatis bila plugin tidak mengirim `sessionSeconds`.
-- Endpoint baru `GET /api/minecraft/status` untuk status + statistik.
-- Statistik bridge, graceful shutdown, dan rename grup yang di-debounce.
-- Command WhatsApp baru: `.server ping|stats|endpoint|token`; `.mc bridge`.
-- Diagnostik auth: panel menampilkan jumlah auth gagal + fingerprint token plugin,
-  `.server token show` (chat pribadi owner) untuk menyalin token, dan plugin
-  mencatat penolakan 401/403 ke console.
-- Plugin v2.2.0: trim token/secret, `/meonbridge token|url|ping`, fingerprint
-  token di `/meonbridge status`, dan heartbeat maksimal 60 detik.
+- Bearer token authentication plus optional HMAC-SHA256 (`MC_BRIDGE_SECRET`).
+- Per-IP rate limiting (`MC_BRIDGE_RATE_LIMIT`) and `id`-based event deduplication.
+- Automatic command retry up to 3 times when the plugin does not return a result.
+- Join/leave events now support `world`, coordinates, ping, and automatic
+  session duration when the plugin does not send `sessionSeconds`.
+- New `GET /api/minecraft/status` endpoint for status and statistics.
+- Bridge statistics, graceful shutdown, and debounced group renames.
+- New WhatsApp commands: `.server ping|stats|endpoint|token`; `.mc bridge`.
+- Auth diagnostics: the panel shows failed auth counts and the plugin token
+  fingerprint, `.server token show` (owner private chat) copies the token, and the
+  plugin logs 401/403 rejections to the console.
+- Plugin v2.2.0: token/secret trimming, `/meonbridge token|url|ping`, token
+  fingerprint in `/meonbridge status`, and a heartbeat of at most 60 seconds.
 
-### Deploy Google Cloud
+### Google Cloud Deployment
 
-- Kit deploy GCE e2-micro Always Free di `deploy/gcp/` (deploy, sync, update,
-  bootstrap, systemd, firewall IAP).
-- Panduan `docs/DEPLOY_GCP.md`.
-- Plugin Java referensi `deploy/mc-plugin-java/` dan kontrak API
+- Always Free GCE e2-micro deployment kit in `deploy/gcp/` (deploy, sync, update,
+  bootstrap, systemd, IAP firewall).
+- `docs/DEPLOY_GCP.md` guide.
+- Reference Java plugin in `deploy/mc-plugin-java/` and the API contract in
   `docs/MC_BRIDGE_API.md`.
-- `scripts/patch-voip-memory.js` sekarang idempotent (aman dijalankan ulang).
-- SIGINT/SIGTERM menutup bridge dan menyimpan database sebelum keluar.
+- `scripts/patch-voip-memory.js` is now idempotent (safe to run repeatedly).
+- SIGINT/SIGTERM close the bridge and save the database before exiting.
 
-### Fitur Baru
+### New Features
 
-- `!tourl` — upload gambar/video/file ke hosting gratis (catbox.moe dengan fallback litterbox, qu.ax, uguu.se, tmpfiles.org) dan membalas URL.
-- `!togif` — stiker animasi atau video menjadi GIF.
-- `!toimg` dan `!tovideo` diperbarui untuk stiker animasi/GIF.
-- `!xnxx <url>` — unduh video XNXX (premium).
-- `!xnxxsearch <kata kunci>` — pencarian XNXX (premium, 18+).
-- `!addprem` / `!delprem` / `!listprem` — kelola premium user lewat command; status tersimpan di database.
+- `!tourl` — upload images/videos/files to free hosting (catbox.moe with
+  litterbox, qu.ax, uguu.se, and tmpfiles.org fallbacks) and reply with the URL.
+- `!togif` — convert animated stickers or videos to GIF.
+- `!toimg` and `!tovideo` updated for animated stickers/GIFs.
+- `!xnxx <url>` — download XNXX videos (premium).
+- `!xnxxsearch <keywords>` — XNXX search (premium, 18+).
+- `!addprem` / `!delprem` / `!listprem` — manage premium users by command;
+  status is stored in the database.
 
 ---
 
 ## [1.2.0] - 2025-12-24
 
-### Fitur Baru
+### New Features
 
-**Sistem Auto Backup**
-- Database dibackup otomatis setiap 24 jam
-- Backup lama dihapus otomatis setelah 7 hari
-- Folder backup terpisah di `backups/`
-- Bisa restore dari backup kapan saja
+**Automatic Backup System**
+- Database is backed up automatically every 24 hours.
+- Old backups are deleted automatically after 7 days.
+- Separate backup folder in `backups/`.
+- Restore from a backup at any time.
 
-**Sistem Auto Reconnect**
-- Bot otomatis reconnect jika koneksi terputus
-- Menggunakan exponential backoff (delay bertambah)
-- Maksimal 10 percobaan reconnect
-- Log yang jelas untuk setiap percobaan
+**Automatic Reconnect System**
+- The bot reconnects automatically when the connection drops.
+- Uses exponential backoff (increasing delay).
+- Up to 10 reconnect attempts.
+- Clear logs for every attempt.
 
-**Sistem Welcome/Goodbye Modular**
-- Plugin terpisah: `welcome.js` dan `goodbye.js`
-- Pesan welcome yang heboh dengan dekorasi
-- Toggle on/off per grup dengan `.welcome on/off`
-- Full contextInfo dengan thumbnail dan newsletter
+**Modular Welcome/Goodbye System**
+- Separate plugins: `welcome.js` and `goodbye.js`.
+- Lively welcome messages with decorations.
+- Per-group on/off toggle with `.welcome on/off`.
+- Full contextInfo with thumbnail and newsletter.
 
-**Konfigurasi Disederhanakan**
-- `config.js` lebih mudah dibaca dan dipahami
-- Mode bot hanya 2: `self` dan `public`
-- Bagian wajib diubah ditandai dengan jelas
-- Komentar detail dalam bahasa Indonesia
+**Simplified Configuration**
+- `config.js` is easier to read and understand.
+- Only 2 bot modes: `self` and `public`.
+- Required changes are clearly marked.
+- Detailed inline comments.
 
-### Perubahan
+### Changes
 
-- Mode bot disederhanakan: `group` dan `private` dihapus
-- `self` mode sekarang cek `fromMe` bukan hanya owner
-- Handler groupHandler menggunakan fungsi modular dari plugin
-- Package.json version: 1.1.0 → 1.2.0
+- Bot modes simplified: `group` and `private` removed.
+- `self` mode now checks `fromMe`, not just the owner.
+- The group handler uses modular functions from plugins.
+- Package.json version: 1.1.0 → 1.2.0.
 
-### File Baru
-- `src/lib/reconnect.js` - Auto reconnect system
-- `src/lib/backup.js` - Auto backup system
-- `plugins/group/welcome.js` - Welcome message modular
-- `plugins/group/goodbye.js` - Goodbye message modular
+### New Files
+- `src/lib/reconnect.js` - Automatic reconnect system
+- `src/lib/backup.js` - Automatic backup system
+- `plugins/group/welcome.js` - Modular welcome message
+- `plugins/group/goodbye.js` - Modular goodbye message
 
-### File Diubah
-- `config.js` - Disederhanakan dan ditata ulang
-- `index.js` - Integrasi backup dan reconnect
-- `src/handler.js` - Modular welcome/goodbye, simplified mode check
+### Changed Files
+- `config.js` - Simplified and reorganized
+- `index.js` - Backup and reconnect integration
+- `src/handler.js` - Modular welcome/goodbye and simplified mode check
 
 ---
 
 ## [1.1.0] - 2025-12-23
 
-### Fitur Baru
+### New Features
 
-**Integrasi LowDB**
-- Migrasi dari custom JSON ke LowDB
-- Realtime synchronization
-- Async initialization
+**LowDB Integration**
+- Migrated from custom JSON to LowDB.
+- Realtime synchronization.
+- Async initialization.
 
 **LID Mapping**
-- Konversi otomatis @lid ke nomor telepon
-- Support untuk mentions dan quoted messages
-- Helper functions di `lidHelper.js`
+- Automatic @lid to phone number conversion.
+- Support for mentions and quoted messages.
+- Helper functions in `lidHelper.js`.
 
 **Auto-Owner Detection**
-- Nomor bot otomatis terdeteksi saat koneksi
-- Ditambahkan ke daftar owner secara otomatis
+- The bot number is detected automatically on connection.
+- Added to the owner list automatically.
 
 **Self Mode**
-- Command `.self on/off` untuk toggle
-- Hanya bot sendiri yang bisa akses saat aktif
+- `.self on/off` command to toggle.
+- Only the bot itself can access commands when enabled.
 
 **Scheduler System**
-- Reset limit harian jam 00:00
-- Scheduled messages dengan `.schedule`
-- Persistent storage untuk jadwal
+- Daily limit reset at 00:00.
+- Scheduled messages with `.schedule`.
+- Persistent storage for schedules.
 
 **EXIF + FFmpeg Integration**
-- Sticker dengan metadata lengkap
-- Video to WebP dengan contain mode
-- node-webpmux untuk EXIF injection
+- Stickers with full metadata.
+- Video to WebP with contain mode.
+- node-webpmux for EXIF injection.
 
-### Dependencies Ditambahkan
+### Added Dependencies
 - `lowdb@^7.0.1`
 - `node-webpmux@^3.2.1`
 
 ---
 
-## [1.0.0] - Rilis Awal
+## [1.0.0] - Initial Release
 
-### Fitur
+### Features
 
 - Multi-device WhatsApp connection
-- Sistem plugin modular dengan hot-reload
-- Anti-spam dan anti-call protection
-- Welcome/leave messages untuk group
-- Owner, premium, dan banned user management
-- Command limits dan cooldowns
+- Modular plugin system with hot reload
+- Anti-spam and anti-call protection
+- Welcome/leave messages for groups
+- Owner, premium, and banned user management
+- Command limits and cooldowns
 - Multiple operating modes
-- Custom logger dengan tema futuristik
+- Custom logger with a futuristic theme
 
-### Plugins Awal
+### Initial Plugins
 - **main**: menu, ping, runtime, infobot, owner
 - **owner**: broadcast, listowner, listprem, setmode
 - **utility**: profile, sticker

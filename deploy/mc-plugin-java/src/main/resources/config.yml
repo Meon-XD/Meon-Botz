@@ -1,36 +1,36 @@
-# URL bot WhatsApp (tanpa trailing slash).
-# Contoh lokal: http://127.0.0.1:3000
-# Contoh GCP   : http://IP_PUBLIK_VM:3000
+# WhatsApp bot URL (no trailing slash).
+# Local example: http://127.0.0.1:3000
+# GCP example  : http://VM_PUBLIC_IP:3000
 bot-url: "http://127.0.0.1:3000"
 
-# Samakan dengan MC_BRIDGE_TOKEN di .env bot.
-# Owner bisa lihat token lewat WhatsApp: .server token show (chat pribadi).
-# Atau dari konsol server: /meonbridge token <token>
+# Must match MC_BRIDGE_TOKEN in the bot .env.
+# The owner can view the token from WhatsApp: .server token show (private chat).
+# Or from the server console: /meonbridge token <token>
 token: ""
 
-# Opsional. Kalau diisi, harus sama dengan MC_BRIDGE_SECRET di .env bot.
-# Mengaktifkan HMAC-SHA256 untuk request POST.
+# Optional. If set, it must match MC_BRIDGE_SECRET in the bot .env.
+# Enables HMAC-SHA256 for POST requests.
 secret: ""
 
 server-name: "Minecraft Server"
 
-# Kirim heartbeat status ke bot setiap N detik (maksimal 60).
+# Send a status heartbeat to the bot every N seconds (maximum 60).
 heartbeat-seconds: 30
 
-# Polling command dari bot setiap N detik.
+# Poll commands from the bot every N seconds.
 poll-seconds: 2
 
 send-join: true
 send-leave: true
 
-# Kirim daftar player online (nama, world, koordinat, ping) di heartbeat.
+# Send the online player list (name, world, coordinates, ping) in the heartbeat.
 send-player-list: true
 
-# Izinkan player memakai /wa <pesan> untuk mengirim pesan ke WhatsApp.
+# Allow players to use /wa <message> to send a message to WhatsApp.
 allow-player-messages: true
 
-# Timeout HTTP request ke bot (detik).
+# HTTP request timeout to the bot (seconds).
 http-timeout-seconds: 10
 
-# Log detail ke console server.
+# Log detailed output to the server console.
 debug: false

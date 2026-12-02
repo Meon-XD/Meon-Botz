@@ -1,93 +1,93 @@
 # Meon Bot (`Meon-Botz`)
 
-Bot WhatsApp modular berbasis **Ourin-MD** dan **`@rexxhayanasi/elaina-baileys`**. Berisi **93 command** untuk downloader, pencarian, info, game, alat grup, stiker/konversi, kontrol owner, Clash of Clans, berita Minecraft, dan bridge server Minecraft dua arah.
+A modular WhatsApp bot built on **Ourin-MD** and **`@rexxhayanasi/elaina-baileys`**. It includes **93 commands** for downloads, search, information, games, group tools, stickers/conversion, owner controls, Clash of Clans, Minecraft news, and a two-way Minecraft server bridge.
 
 - Runtime: **Node.js 20+**, CommonJS
-- Versi bot: **2.0.0**
+- Bot version: **2.0.0**
 - Author: **MeonRDT**
-- Plugin server: **MeonMCBridge 2.2.0** (Java 17, Paper/Spigot 1.20+)
-- Link CurseForge plugin: **<LINK_CURSEFORGE_ANDA>** *(isi setelah plugin diunggah)*
+- Server plugin: **MeonMCBridge 2.2.0** (Java 17, Paper/Spigot 1.20+)
+- Plugin CurseForge: **<YOUR_CURSEFORGE_LINK>**
 
-> Bot ini memakai akun WhatsApp pribadi. Jalankan hanya satu instance dengan folder sesi yang sama, dan jangan pernah membagikan folder `sesi/`, `.env`, atau kredensial API.
+> This bot uses a personal WhatsApp account. Run only one instance per session folder, and never share the `sesi/` folder, `.env`, or API credentials.
 
-## Daftar isi
+## Table of contents
 
-- [Fitur](#fitur)
-- [Kebutuhan](#kebutuhan)
-- [Instalasi](#instalasi)
-- [Panduan instalasi lengkap](docs/INSTALL.md)
-- [Konfigurasi `.env`](#konfigurasi-env)
-- [Daftar command](#daftar-command)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Full installation guide](docs/INSTALL.md)
+- [Environment configuration](#environment-configuration)
+- [Commands](#commands)
 - [Clash of Clans](#clash-of-clans)
-- [Minecraft dan MeonMCBridge](#minecraft-dan-meonmcbridge)
-- [Deploy 24/7](#deploy-247)
-- [Keamanan](#keamanan)
+- [Minecraft and MeonMCBridge](#minecraft-and-meonmcbridge)
+- [24/7 deployment](#247-deployment)
+- [Security](#security)
 - [Troubleshooting](#troubleshooting)
-- [Struktur proyek](#struktur-proyek)
+- [Project structure](#project-structure)
 
-## Fitur
+## Features
 
-### Downloader dan media
-TikTok, YouTube (video/audio), Instagram, Facebook, X/Twitter, dan situs yang didukung yt-dlp. Ada pencarian YouTube, pemutar audio, upload media ke hosting publik, serta command XNXX khusus premium.
+### Downloader and media
+TikTok, YouTube (video/audio), Instagram, Facebook, X/Twitter, and other sites supported by yt-dlp. Includes YouTube search, an audio player, public media hosting uploads, and premium-only XNXX commands.
 
-### Pencarian dan profil
-Cari di YouTube, TikTok, Instagram, Facebook, X, GitHub, atau web. Lihat profil publik TikTok, YouTube, X, GitHub, Facebook, dan Instagram.
+### Search and profiles
+Search YouTube, TikTok, Instagram, Facebook, X, GitHub, or the web. View public profiles from TikTok, YouTube, X, GitHub, Facebook, and Instagram.
 
-### Informasi harian
-Cuaca dan prakiraan 3 hari dari Open-Meteo, gempa terbaru BMKG, dan jadwal kuliah dengan pengingat otomatis.
+### Daily information
+Weather and a 3-day forecast from Open-Meteo, the latest BMKG earthquakes, and a class schedule with automatic reminders.
 
-### Game
-Game cepat (slot, dadu, koin, suit) dan **9 mini app HTML interaktif** di WhatsApp: catur, Dino Run, Flappy Bird, KJZO, Pinzo, Pixzo, Tic Tac Toe, Zonic, dan Zonic V2.
+### Games
+Quick games (slots, dice, coin flip, rock-paper-scissors) and **9 interactive HTML mini apps** inside WhatsApp: chess, Dino Run, Flappy Bird, KJZO, Pinzo, Pixzo, Tic Tac Toe, Zonic, and Zonic V2.
 
-### Alat grup
-Tambah/kick/promote/demote anggota, buka/tutup grup, tag semua, hidetag, welcome/goodbye, anti-link/anti-virus, info grup, link undangan, set nama/deskripsi, dan auto-join.
+### Group tools
+Add/kick/promote/demote members, open/close groups, tag all, hidetag, welcome/goodbye, anti-link/anti-virus, group info, invite links, set name/description, and auto-join.
 
-### Stiker dan konversi
-Stiker gambar/video, teks transparan, Brat statis/animasi, meme, ubah watermark, stiker ke gambar/GIF/video, video/audio ke MP3, audio ke voice note, dan voice note + stiker audio premium.
+### Stickers and conversion
+Image/video stickers, transparent text, static/animated Brat, memes, watermark changes, sticker to image/GIF/video, video/audio to MP3, audio to voice note, and premium audio sticker + voice note.
 
-### Owner dan keamanan
-Broadcast, premium user, self/public/group mode, mute per grup, scheduled message, channel forwarding, daftar owner, dan **AI Call Mode** untuk menolak panggilan atau menjawab panggilan dengan AI teks/voice note.
+### Owner and security
+Broadcast, premium users, self/public/group mode, per-group mute, scheduled messages, channel forwarding, owner list, and **AI Call Mode** to reject calls or answer calls with AI text/voice notes.
 
 ### Clash of Clans
-Tracker **read-only** untuk clan, member, war, CWL, raid, donasi, leaderboard, member pasif, profil player, berita, dan event. Bisa mengirim notifikasi otomatis ke grup/owner.
+A **read-only** tracker for clans, members, wars, CWL, raids, donations, leaderboards, inactive members, player profiles, news, and events. Automatic notifications can be sent to a group or the owner.
 
 ### Minecraft
-Berita resmi Minecraft otomatis, monitoring server, daftar player online, chat dua arah, eksekusi command console dari WhatsApp, notifikasi join/leave, status panel grup, serta command `/wa <pesan>` dari dalam game.
+Automatic official Minecraft news, server monitoring, online player lists, two-way chat, console command execution from WhatsApp, join/leave notifications, a group status panel, and the in-game `/wa <message>` command.
 
-### Utilitas pesan
-`.rvo` membuka media view-once dari cache lokal. Media baru akan di-cache saat diterima; media lama yang sudah benar-benar dibuka atau sudah 404 tidak dapat dipulihkan.
+### Message utilities
+`.rvo` opens view-once media from the local cache. New media is cached when received; old media that was already opened or now returns 404 cannot be recovered.
 
-## Kebutuhan
+## Requirements
 
-Wajib:
+Required:
 
-- **Node.js 20+** dan npm
+- **Node.js 20+** and npm
 - **Git**
-- Akun WhatsApp untuk pairing code
-- Koneksi internet
+- A WhatsApp account for the pairing code
+- An internet connection
 
-Sangat disarankan:
+Strongly recommended:
 
-- **ffmpeg** — stiker, konversi audio/video, voice note, Brat, dll.
-- **python3** — menjalankan `bin/yt-dlp` bawaan repo untuk downloader YouTube
-- **yt-dlp** sistem (opsional, alternatif dari `bin/yt-dlp`)
+- **ffmpeg** — stickers, audio/video conversion, voice notes, Brat, and more.
+- **python3** — runs the bundled `bin/yt-dlp` for the YouTube downloader.
+- System **yt-dlp** (optional, alternative to `bin/yt-dlp`).
 
-Opsional:
+Optional:
 
-- **VPS Linux** untuk operasi 24/7
-- **JDK 17 + Maven** jika membangun MeonMCBridge dari source
-- **Token Clash of Clans** dengan IP publik bot yang di-whitelist
-- **Server Paper/Spigot 1.20+** untuk MeonMCBridge
+- **Linux VPS** for 24/7 operation.
+- **JDK 17 + Maven** if building MeonMCBridge from source.
+- **Clash of Clans API token** with the bot's public IP allowlisted.
+- **Paper/Spigot 1.20+ server** for MeonMCBridge.
 
-Cek kesiapan environment:
+Check the environment:
 
 ```bash
 npm run doctor
 ```
 
-## Instalasi
+## Installation
 
-Panduan lengkap termasuk Termux, Linux/VPS, Docker, update, backup, dan troubleshooting ada di [`docs/INSTALL.md`](docs/INSTALL.md).
+The full guide covers Termux, Linux/VPS, Docker, updates, backups, and troubleshooting: [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ### Linux / Ubuntu / Debian / VPS
 
@@ -106,7 +106,7 @@ npm run doctor
 npm start
 ```
 
-> Jika Node.js bawaan distro sudah >= 20, paket `nodejs npm` dari distro bisa dipakai.
+> If the distribution already provides Node.js >= 20, the `nodejs npm` packages from the distribution can be used.
 
 ### Termux (Android)
 
@@ -122,18 +122,18 @@ npm run doctor
 npm start
 ```
 
-Catatan Termux:
+Termux notes:
 
-- Pastikan `node -v` menampilkan **v20+**.
-- `ffmpeg` wajib untuk fitur stiker/audio/video.
-- Repo sudah menyertakan `bin/yt-dlp`; `python` dipakai untuk menjalankannya jika `yt-dlp` sistem tidak tersedia. Bisa juga pasang `pkg install -y yt-dlp`.
-- Jika `npm install` gagal karena paket native, coba `pkg install -y clang make pkg-config` lalu ulangi `npm install --omit=optional`.
-- Untuk jalan lama, gunakan `tmux`/`screen`; VPS tetap lebih stabil untuk 24/7.
-- Simpan folder `sesi/` dan `.env` dengan aman; jangan di-backup ke repo publik.
+- Make sure `node -v` reports **v20+**.
+- `ffmpeg` is required for sticker/audio/video features.
+- The repository includes `bin/yt-dlp`; `python` runs it when system yt-dlp is unavailable. You can also install it with `pkg install -y yt-dlp`.
+- If `npm install` fails on native packages, install `pkg install -y clang make pkg-config` and retry `npm install --omit=optional`.
+- For long-running use, run the bot under `tmux`/`screen`; a VPS is still more stable for 24/7 operation.
+- Keep the `sesi/` folder and `.env` private; never back them up to a public repository.
 
-### Pairing dan sesi
+### Pairing and sessions
 
-Saat pertama dijalankan tanpa sesi, bot meminta **pairing code** untuk `BOT_NUMBER`. Setelah tersambung, kredensial disimpan di `sesi/` dan pairing tidak diminta lagi.
+On the first run without a session, the bot asks for a **pairing code** for `BOT_NUMBER`. Once connected, credentials are stored in `sesi/` and pairing is not requested again.
 
 Development:
 
@@ -141,13 +141,13 @@ Development:
 npm run dev
 ```
 
-Hanya jalankan satu instance. Bot memakai lock `storage/bot.lock`; instance kedua akan berhenti otomatis untuk mencegah konflik sesi WhatsApp (`440`).
+Run only one instance. The bot uses the `storage/bot.lock` lock; a second instance exits automatically to prevent WhatsApp session conflicts (`440`).
 
-Untuk pairing ulang: hentikan bot, hapus folder `sesi/`, lalu jalankan lagi.
+To pair again: stop the bot, delete the `sesi/` folder, then start it again.
 
-## Konfigurasi `.env`
+## Environment configuration
 
-Minimal:
+Minimum:
 
 ```env
 OWNER_NUMBER=6281234567890
@@ -158,198 +158,198 @@ SESSION_PATH=./sesi
 DEFAULT_CITY=Jakarta
 ```
 
-Contoh lengkap dengan nilai samaran tersedia di [`.env.example`](.env.example). Jangan memakai token asli di file contoh.
+A complete example with dummy values is available in [`.env.example`](.env.example). Never put real tokens in the example file.
 
-| Variabel | Keterangan |
+| Variable | Description |
 | --- | --- |
-| `OWNER_NUMBER` | Nomor owner; pisahkan dengan koma jika lebih dari satu |
-| `OWNER_NAME` | Nama owner |
-| `BOT_NUMBER` | Nomor bot untuk pairing code |
-| `BOT_PREFIX` | Prefix command (default `!,.`) |
-| `SESSION_PATH` | Folder sesi WhatsApp |
-| `DATABASE_PATH` | Folder database lowdb |
-| `BACKUP_DIR` | Folder backup |
-| `PREMIUM_USERS` | Nomor premium awal, pisahkan dengan koma |
-| `BANNED_USERS` | Nomor yang dibanned |
-| `COMMAND_COOLDOWN` | Cooldown default command (detik) |
-| `OWNER_BYPASS_COOLDOWN` | `true` agar owner melewati cooldown |
-| `DEFAULT_CITY` | Kota default `!cuaca` |
-| `JADWAL_ENABLED` | Aktif/nonaktif pengingat jadwal |
-| `JADWAL_TIMEZONE` | Zona waktu jadwal (default `Asia/Makassar`) |
-| `JADWAL_REMINDER_MINUTES` | Pengingat sebelum jadwal |
-| `LOGO_URL` / `THUMBNAIL_URL` | Thumbnail menu HTTPS |
-| `LOGO_FILE` | Thumbnail lokal |
-| `SOURCE_URL` | Sumber/website yang tampil di info bot |
-| `DOWNLOAD_MAX_MB` | Batas ukuran downloader |
-| `YTDLP_PATH` | Path yt-dlp alternatif |
-| `YTDLP_COOKIES` / `YTDLP_COOKIES_B64` | Cookies untuk konten yang butuh login |
-| `YTDLP_YOUTUBE_CLIENT` | Urutan client YouTube yt-dlp |
-| `SCRIPTMIND_ENDPOINT` | Resolver media YouTube utama |
-| `PYTHON` / `FFMPEG_PATH` | Binary Python/ffmpeg |
-| `FONT_PATH` / `FONT_BOLD_PATH` | Font stiker teks |
-| `SEARX_URLS` | Instance SearXNG, pisahkan dengan koma |
-| `MEDIA_HOST_MAX_MB` / `MEDIA_HOST_TIMEOUT_MS` | Batas upload `!tourl` |
-| `XNXX_MAX_MB`, `XNXX_BASE_URL`, `XNXX_TIMEOUT_MS` | Konfigurasi XNXX |
-| `RVO_CACHE_TTL_MS` | Umur cache view-once (default 7 hari) |
-| `RVO_CACHE_MAX_MB` / `RVO_CACHE_TOTAL_MB` | Batas cache view-once |
-| `MC_BRIDGE_TOKEN` | Token wajib plugin Minecraft |
-| `MC_BRIDGE_SECRET` | Opsional; aktifkan HMAC-SHA256 |
-| `MC_BRIDGE_PORT` | Port HTTP bridge (default 3000/`PORT`) |
-| `MC_BRIDGE_RATE_LIMIT` | Batas request per IP per menit |
-| `MC_PUBLIC_URL` | URL publik bridge |
-| `MC_GROUP_JID` | Grup default notifikasi Minecraft |
-| `MC_NEWS_URL` / `MC_NEWS_INTERVAL_MINUTES` | Sumber dan interval berita Minecraft |
-| `COC_API_TOKEN` | JWT API resmi Clash of Clans |
-| `COC_CLAN_TAG` | Clan tag default |
-| `COC_NEWS_URL` / `COC_NEWS_INTERVAL_MINUTES` | Berita Clash of Clans |
-| `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | Konfigurasi AI Call Mode |
+| `OWNER_NUMBER` | Owner number; separate multiple numbers with commas |
+| `OWNER_NAME` | Owner display name |
+| `BOT_NUMBER` | Bot number used for the pairing code |
+| `BOT_PREFIX` | Command prefix (default `!,.`) |
+| `SESSION_PATH` | WhatsApp session folder |
+| `DATABASE_PATH` | lowdb database folder |
+| `BACKUP_DIR` | Backup folder |
+| `PREMIUM_USERS` | Initial premium numbers, comma-separated |
+| `BANNED_USERS` | Banned numbers |
+| `COMMAND_COOLDOWN` | Default command cooldown in seconds |
+| `OWNER_BYPASS_COOLDOWN` | `true` lets the owner bypass cooldowns |
+| `DEFAULT_CITY` | Default city for `!cuaca` |
+| `JADWAL_ENABLED` | Enable/disable schedule reminders |
+| `JADWAL_TIMEZONE` | Schedule timezone (default `Asia/Makassar`) |
+| `JADWAL_REMINDER_MINUTES` | Reminder lead time before a schedule |
+| `LOGO_URL` / `THUMBNAIL_URL` | HTTPS menu thumbnail |
+| `LOGO_FILE` | Local thumbnail |
+| `SOURCE_URL` | Source/website shown in bot info |
+| `DOWNLOAD_MAX_MB` | Downloader size limit |
+| `YTDLP_PATH` | Alternative yt-dlp path |
+| `YTDLP_COOKIES` / `YTDLP_COOKIES_B64` | Cookies for login-gated content |
+| `YTDLP_YOUTUBE_CLIENT` | yt-dlp YouTube client order |
+| `SCRIPTMIND_ENDPOINT` | Primary YouTube media resolver |
+| `PYTHON` / `FFMPEG_PATH` | Python/ffmpeg binaries |
+| `FONT_PATH` / `FONT_BOLD_PATH` | Text sticker fonts |
+| `SEARX_URLS` | SearXNG instances, comma-separated |
+| `MEDIA_HOST_MAX_MB` / `MEDIA_HOST_TIMEOUT_MS` | `!tourl` upload limits |
+| `XNXX_MAX_MB`, `XNXX_BASE_URL`, `XNXX_TIMEOUT_MS` | XNXX configuration |
+| `RVO_CACHE_TTL_MS` | View-once cache lifetime (default 7 days) |
+| `RVO_CACHE_MAX_MB` / `RVO_CACHE_TOTAL_MB` | View-once cache limits |
+| `MC_BRIDGE_TOKEN` | Required Minecraft plugin token |
+| `MC_BRIDGE_SECRET` | Optional; enables HMAC-SHA256 |
+| `MC_BRIDGE_PORT` | Bridge HTTP port (default 3000/`PORT`) |
+| `MC_BRIDGE_RATE_LIMIT` | Requests per IP per minute |
+| `MC_PUBLIC_URL` | Public bridge URL |
+| `MC_GROUP_JID` | Default Minecraft notification group |
+| `MC_NEWS_URL` / `MC_NEWS_INTERVAL_MINUTES` | Minecraft news source and interval |
+| `COC_API_TOKEN` | Official Clash of Clans API JWT |
+| `COC_CLAN_TAG` | Default clan tag |
+| `COC_NEWS_URL` / `COC_NEWS_INTERVAL_MINUTES` | Clash of Clans news |
+| `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` | AI Call Mode configuration |
 | `AI_STT_MODEL`, `AI_TTS_MODEL`, `AI_VOICE` | Speech-to-text/text-to-speech |
-| `CALL_MODE` | Mode panggilan awal |
-| `WEBSITE_UPLOAD_API_URL`, `WEBSITE_UPLOAD_SECRET` | Upload website |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Storage upload |
+| `CALL_MODE` | Initial call mode |
+| `WEBSITE_UPLOAD_API_URL`, `WEBSITE_UPLOAD_SECRET` | Website upload |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Upload storage |
 
-## Daftar command
+## Commands
 
-Prefix default `!` dan `.`. Tanda akses: **Owner**, **Premium**, **Grup**, **Admin**, **Bot admin**.
+Default prefixes are `!` and `.`. Access labels: **Owner**, **Premium**, **Group**, **Admin**, **Bot admin**.
 
 ### Downloader (3)
 
-| Command | Fungsi | Akses |
+| Command | Purpose | Access |
 | --- | --- | --- |
-| `download` (`tiktok`, `youtube`, `ytmp4`, `instagram`, `facebook`, `twitter`, `dl`) | Unduh media dari TikTok, YouTube, Instagram, Facebook, X, dan yt-dlp | Semua |
-| `play` | Cari satu video YouTube lalu kirim audionya | Semua |
-| `xnxx` | Unduh video XNXX (18+) | Premium |
+| `download` (`tiktok`, `youtube`, `ytmp4`, `instagram`, `facebook`, `twitter`, `dl`) | Download media from TikTok, YouTube, Instagram, Facebook, X, and yt-dlp | Everyone |
+| `play` | Search for one YouTube video and send its audio | Everyone |
+| `xnxx` | Download an XNXX video (18+) | Premium |
 
 ### Fun (4)
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `dadu [sisi]` | Lempar dadu |
-| `koin` | Lempar koin |
-| `slot` | Main slot |
-| `suit batu\|gunting\|kertas` | Batu gunting kertas |
+| `dadu [sides]` | Roll dice |
+| `koin` | Flip a coin |
+| `slot` | Play slots |
+| `suit batu\|gunting\|kertas` | Rock-paper-scissors |
 
-### Game (9)
+### Games (9)
 
-Semua berupa mini app HTML interaktif; tambahkan `web` untuk membuka versi web.
+All games are interactive HTML mini apps; add `web` to open the web version.
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `catur` | Catur mini |
+| `catur` | Mini chess |
 | `dinorun` | Dino runner |
 | `flappy` | Flappy Bird |
-| `kjzo` | Chase runner bertema VEMZO |
-| `pinzo` | Piano 7 tuts |
-| `pixzo` | Labirin piksel |
-| `xozo` | Tic Tac Toe melawan robot |
-| `zonic` | Petualangan kecepatan |
-| `zonicv2` | Zonic dengan laser dan boss |
+| `kjzo` | VEMZO-themed chase runner |
+| `pinzo` | 7-key piano |
+| `pixzo` | Pixel maze |
+| `xozo` | Tic Tac Toe against a bot |
+| `zonic` | Speed adventure |
+| `zonicv2` | Zonic with lasers and bosses |
 
 ### Info (3)
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `cuaca [kota]` | Cuaca dan prakiraan 3 hari |
-| `gempa [jumlah]` | Gempa terbaru BMKG |
-| `jadwal [hari\|status\|test]` | Jadwal kuliah dan pengingat otomatis |
+| `cuaca [city]` | Weather and 3-day forecast |
+| `gempa [count]` | Latest BMKG earthquakes |
+| `jadwal [day\|status\|test]` | Class schedule and automatic reminders |
 
 ### Main (5)
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `menu` | Menu utama dan menu per kategori |
-| `infobot` | Informasi lengkap bot |
-| `owner` | Kontak owner |
-| `ping` | Response time dan status |
-| `runtime` | Uptime dan statistik |
+| `menu` | Main menu and per-category menus |
+| `infobot` | Full bot information |
+| `owner` | Owner contact |
+| `ping` | Response time and status |
+| `runtime` | Uptime and statistics |
 
-### Pencarian dan stalker (4)
+### Search and stalker (4)
 
-| Command | Fungsi | Akses |
+| Command | Purpose | Access |
 | --- | --- | --- |
-| `yts <kata kunci>` | Cari video YouTube | Semua |
-| `search [platform] <kata kunci>` | Cari YouTube/TikTok/Instagram/Facebook/X/GitHub/web | Semua |
-| `stalk <platform> <username>` | Profil publik media sosial | Semua |
-| `xnxxsearch <kata kunci>` | Cari video XNXX (18+) | Premium |
+| `yts <keywords>` | Search YouTube videos | Everyone |
+| `search [platform] <keywords>` | Search YouTube/TikTok/Instagram/Facebook/X/GitHub/web | Everyone |
+| `stalk <platform> <username>` | Public social media profile | Everyone |
+| `xnxxsearch <keywords>` | Search XNXX videos (18+) | Premium |
 
-### Grup (25)
+### Group (25)
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `add` | Tambah anggota |
-| `kick` | Keluarkan anggota |
-| `promote` / `demote` | Jadikan/turunkan admin |
-| `adminlist` | Daftar admin |
-| `groupinfo` | Informasi grup |
-| `cekidgc` | JID grup saat ini |
-| `linkgroup` / `resetlink` | Lihat/reset link undangan |
-| `open` / `close` | Buka/tutup grup |
-| `setname` | Ubah nama grup |
-| `setdesc` | Ubah deskripsi |
-| `tagall` / `hidetag` | Mention semua anggota |
-| `delete` | Hapus pesan yang di-reply |
-| `welcome` / `goodbye` | Atur pesan sambutan/keluar |
-| `antispam` | Anti-link, anti-virus, anti-virtext, dan hukuman |
-| `setjoin` / `deljoin` / `listjoin` | Kelola target auto-join |
-| `create` | Buat konfigurasi auto-join |
-| `join` | Masuk ke grup auto-join |
-| `leavegroup` | Bot keluar dari grup (Owner) |
+| `add` | Add a member |
+| `kick` | Remove a member |
+| `promote` / `demote` | Promote/demote an admin |
+| `adminlist` | List admins |
+| `groupinfo` | Group information |
+| `cekidgc` | Current group JID |
+| `linkgroup` / `resetlink` | View/reset the invite link |
+| `open` / `close` | Open/close the group |
+| `setname` | Change the group name |
+| `setdesc` | Change the description |
+| `tagall` / `hidetag` | Mention all members |
+| `delete` | Delete the replied message |
+| `welcome` / `goodbye` | Set welcome/goodbye messages |
+| `antispam` | Anti-link, anti-virus, anti-virtext, and punishment |
+| `setjoin` / `deljoin` / `listjoin` | Manage auto-join targets |
+| `create` | Create an auto-join configuration |
+| `join` | Join an auto-join group |
+| `leavegroup` | Make the bot leave the group (Owner) |
 
 ### Owner (17)
 
-Kategori plugin owner. `sendmsg` dan `sendwarn` dapat dipakai **premium di grup**; command kontrol owner lainnya khusus **owner**.
+Owner plugin category. `sendmsg` and `sendwarn` can be used by **premium users in groups**; other owner control commands are **owner-only**.
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `broadcast <pesan>` | Broadcast ke user terdaftar |
-| `setmode <public\|self\|group>` | Ubah mode bot |
-| `self [on\|off]` | Hanya bot sendiri yang bisa mengakses |
-| `mute` / `unmute` | Matikan/aktifkan bot pada grup |
-| `listmute` | Daftar grup yang dimute |
-| `addprem` / `delprem` / `listprem` | Kelola user premium |
-| `listowner` | Daftar owner |
-| `schedule <add\|list\|del\|status>` | Scheduled message |
-| `setchforward` / `getchforward` / `resetchforward` | Tujuan pengiriman media |
-| `sendmsg <pesan>` | Kirim chat ke server Minecraft |
-| `sendwarn <pesan>` | Kirim warning/title ke semua player |
-| `callmode` | Atur AI Call Mode (`reject`, AI teks, auto-reject + VN) |
+| `broadcast <message>` | Broadcast to registered users |
+| `setmode <public\|self\|group>` | Change the bot mode |
+| `self [on\|off]` | Allow only the bot itself to access commands |
+| `mute` / `unmute` | Disable/enable the bot in a group |
+| `listmute` | List muted groups |
+| `addprem` / `delprem` / `listprem` | Manage premium users |
+| `listowner` | List owners |
+| `schedule <add\|list\|del\|status>` | Scheduled messages |
+| `setchforward` / `getchforward` / `resetchforward` | Media forwarding destination |
+| `sendmsg <message>` | Send chat to the Minecraft server |
+| `sendwarn <message>` | Send a warning/title to all players |
+| `callmode` | Configure AI Call Mode (`reject`, AI text, auto-reject + voice note) |
 
-### Alat dan stiker (18)
+### Tools and stickers (18)
 
-| Command | Fungsi | Akses |
+| Command | Purpose | Access |
 | --- | --- | --- |
-| `stext` | Teks menjadi stiker transparan | Semua |
-| `brat` | Stiker Brat statis/animasi | Semua |
-| `smeme` | Stiker meme atas\|bawah | Semua |
-| `swm` | Ubah watermark stiker | Semua |
-| `toimg` | Stiker menjadi gambar | Semua |
-| `tovideo` | Stiker animasi menjadi MP4 | Semua |
-| `togif` | Stiker/video menjadi GIF | Semua |
-| `tomp3` | Video/audio menjadi MP3 | Semua |
-| `tovn` | Audio/video menjadi voice note | Semua |
-| `sa` | Stiker audio + voice note | Premium |
-| `tourl` | Upload media ke hosting publik | Semua |
-| `cskin` | Buat skinpack `.mcpack` dari foto skin | Semua |
-| `rvo` | Buka media view-once | Semua |
-| `cekidch` | Cek JID channel | Semua |
-| `sendvn` / `sendvideo` / `sendch` | Kirim media ke channel | Owner |
-| `upload` | Upload foto/file ke website PTI | Owner |
+| `stext` | Turn text into a transparent sticker | Everyone |
+| `brat` | Static/animated Brat sticker | Everyone |
+| `smeme` | Top/bottom meme sticker | Everyone |
+| `swm` | Change a sticker watermark | Everyone |
+| `toimg` | Sticker to image | Everyone |
+| `tovideo` | Animated sticker to MP4 | Everyone |
+| `togif` | Sticker/video to GIF | Everyone |
+| `tomp3` | Video/audio to MP3 | Everyone |
+| `tovn` | Audio/video to voice note | Everyone |
+| `sa` | Audio sticker + voice note | Premium |
+| `tourl` | Upload media to public hosting | Everyone |
+| `cskin` | Build a `.mcpack` skin pack from skin photos | Everyone |
+| `rvo` | Open view-once media | Everyone |
+| `cekidch` | Check a channel JID | Everyone |
+| `sendvn` / `sendvideo` / `sendch` | Send media to a channel | Owner |
+| `upload` | Upload photos/files to the PTI website | Owner |
 
 ### Utility (5)
 
-| Command | Fungsi | Akses |
+| Command | Purpose | Access |
 | --- | --- | --- |
-| `profile [@user]` | Profil user | Semua |
-| `sticker` | Lihat bagian alat/stiker | Semua |
-| `coc` | Clash of Clans read-only tracker | Semua/Owner |
-| `mc` | Berita dan status Minecraft | Semua/Owner |
-| `server` | Monitoring dan kontrol server Minecraft | Premium/Owner |
+| `profile [@user]` | User profile | Everyone |
+| `sticker` | Show the tools/stickers section | Everyone |
+| `coc` | Clash of Clans read-only tracker | Everyone/Owner |
+| `mc` | Minecraft news and status | Everyone/Owner |
+| `server` | Minecraft server monitoring and control | Premium/Owner |
 
 ## Clash of Clans
 
-`.coc` adalah tracker **read-only**. Bot tidak bisa menyerang, donasi, atau mengubah data clan.
+`.coc` is a **read-only** tracker. The bot cannot attack, donate, or change clan data.
 
-Command lihat data:
+Data commands:
 
 ```text
 .coc status
@@ -367,104 +367,104 @@ Command lihat data:
 .coc news
 ```
 
-Command owner:
+Owner commands:
 
 ```text
 .coc set clan <tag>
 .coc set group here
 .coc set target group|owner|both
 .coc set notify group|owner|news on|off
-.coc set interval <menit>
-.coc set activeinterval <menit>
-.coc set newsinterval <menit>
-.coc set inactive <hari>
-.coc set warreminder <jam>
+.coc set interval <minutes>
+.coc set activeinterval <minutes>
+.coc set newsinterval <minutes>
+.coc set inactive <days>
+.coc set warreminder <hours>
 .coc on | .coc off | .coc poll | .coc reset
 ```
 
 Setup:
 
-1. Buat API token JWT di [developer.clashofclans.com](https://developer.clashofclans.com).
-2. Whitelist **IP publik bot** pada token tersebut. Token akan gagal jika IP berubah.
-3. Isi `COC_API_TOKEN` dan `COC_CLAN_TAG` di `.env`.
-4. Jalankan `.coc set clan #TAG`, `.coc set group here` di grup tujuan, lalu `.coc on`.
+1. Create a JWT API token at [developer.clashofclans.com](https://developer.clashofclans.com).
+2. Allowlist the bot's **public IP** on that token. The token fails if the IP changes.
+3. Set `COC_API_TOKEN` and `COC_CLAN_TAG` in `.env`.
+4. Run `.coc set clan #TAG`, `.coc set group here` in the target group, then `.coc on`.
 
-Tanpa clan tag atau token yang valid, tracking tidak berjalan. Clan Games tidak tersedia di API resmi.
+Tracking does not run without a valid clan tag and token. Clan Games is not available in the official API.
 
-## Minecraft dan MeonMCBridge
+## Minecraft and MeonMCBridge
 
-Bot membuka HTTP bridge untuk plugin server. Plugin mengirim event join/leave/status dan polling command dari WhatsApp.
+The bot exposes an HTTP bridge for the server plugin. The plugin sends join/leave/status events and polls for commands from WhatsApp.
 
-### Fitur Minecraft di bot
+### Minecraft commands in the bot
 
-| Command | Fungsi |
+| Command | Purpose |
 | --- | --- |
-| `.mc status` | Status notifikasi, grup, interval, dan bridge |
-| `.mc news` | Berita resmi Minecraft terbaru |
-| `.mc version` | Versi Minecraft terbaru |
-| `.mc check` | Cek berita sekarang |
-| `.mc set notif on\|off` | Aktifkan notifikasi otomatis (Owner) |
-| `.mc set group here\|<jid>` | Grup tujuan berita (Owner) |
-| `.mc set interval <menit>` | Interval cek berita, minimal 5 menit (Owner) |
-| `.server status` | Ringkasan server dan bridge |
-| `.server players` | Player online, world, koordinat, ping, health |
-| `.server reply <nama> <pesan>` | Kirim pesan ke player |
-| `.server chat on\|off` | Aktifkan pesan player dari game |
-| `.server count on\|off` | Tampilkan jumlah player di nama grup |
-| `.server commands` | Daftar command server |
-| `.server ping` | Cek bridge dan heartbeat |
-| `.server stats` | Statistik event/command |
-| `.server endpoint` | URL endpoint plugin |
-| `.server token` / `.server token show` | Fingerprint/token (show hanya chat pribadi owner) |
-| `.server group` / `.server group off` | Set/hapus grup tujuan |
-| `.server join on\|off` / `.server leave on\|off` | Notifikasi join/leave |
-| `.server name <nama>` | Nama server |
-| `.server panel on\|off` | Status server di nama grup |
-| `.server rename on\|off` | Alias panel |
-| `.server test join\|leave` | Tes notifikasi |
-| `.server cmd <perintah>` | Jalankan command console |
+| `.mc status` | Notification, group, interval, and bridge status |
+| `.mc news` | Latest official Minecraft news |
+| `.mc version` | Latest Minecraft version |
+| `.mc check` | Check news now |
+| `.mc set notif on\|off` | Enable automatic notifications (Owner) |
+| `.mc set group here\|<jid>` | News target group (Owner) |
+| `.mc set interval <minutes>` | News check interval, minimum 5 minutes (Owner) |
+| `.server status` | Server and bridge summary |
+| `.server players` | Online players, world, coordinates, ping, health |
+| `.server reply <name> <message>` | Send a message to a player |
+| `.server chat on\|off` | Enable player messages from the game |
+| `.server count on\|off` | Show the player count in the group name |
+| `.server commands` | List server commands |
+| `.server ping` | Check the bridge and heartbeat |
+| `.server stats` | Event/command statistics |
+| `.server endpoint` | Plugin endpoint URL |
+| `.server token` / `.server token show` | Fingerprint/token (`show` only in the owner's private chat) |
+| `.server group` / `.server group off` | Set/remove the target group |
+| `.server join on\|off` / `.server leave on\|off` | Join/leave notifications |
+| `.server name <name>` | Server name |
+| `.server panel on\|off` | Server status in the group name |
+| `.server rename on\|off` | Panel alias |
+| `.server test join\|leave` | Test notifications |
+| `.server cmd <command>` | Run a console command |
 
-`.sendmsg` mengirim chat ke server; `.sendwarn` mengirim title warning ke semua player.
+`.sendmsg` sends chat to the server; `.sendwarn` sends a warning title to all players.
 
-### Endpoint bridge
+### Bridge endpoints
 
-Default port `3000` (atau `PORT`/`MC_BRIDGE_PORT`):
+Default port `3000` (or `PORT`/`MC_BRIDGE_PORT`):
 
-| Method | Path | Fungsi |
+| Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/health` | Health check tanpa token |
-| `POST` | `/api/minecraft/event` | Event join/leave/status/player message |
-| `GET` | `/api/minecraft/commands` | Plugin polling command |
-| `POST` | `/api/minecraft/command-result` | Hasil command |
-| `GET` | `/api/minecraft/status` | Status dan statistik (auth) |
+| `GET` | `/health` | Health check without a token |
+| `POST` | `/api/minecraft/event` | Join/leave/status/player message events |
+| `GET` | `/api/minecraft/commands` | Plugin command polling |
+| `POST` | `/api/minecraft/command-result` | Command results |
+| `GET` | `/api/minecraft/status` | Status and statistics (authenticated) |
 
-Autentikasi:
+Authentication:
 
-- Semua endpoint kecuali `/health` dan `/` membutuhkan `Authorization: Bearer <MC_BRIDGE_TOKEN>` atau `X-MC-Token`.
-- Jika `MC_BRIDGE_SECRET` diisi, request POST wajib menyertakan `X-MC-Timestamp` dan `X-MC-Signature`.
-- Signature: `HMAC-SHA256(secret, timestamp + "." + rawBody)`, toleransi ±5 menit.
-- Event dengan ID duplikat dalam 5 menit diabaikan.
+- Every endpoint except `/health` and `/` requires `Authorization: Bearer <MC_BRIDGE_TOKEN>` or `X-MC-Token`.
+- If `MC_BRIDGE_SECRET` is set, POST requests must include `X-MC-Timestamp` and `X-MC-Signature`.
+- Signature: `HMAC-SHA256(secret, timestamp + "." + rawBody)`, with a ±5 minute tolerance.
+- Events with duplicate IDs within 5 minutes are ignored.
 
-Kontrak lengkap: [`docs/MC_BRIDGE_API.md`](docs/MC_BRIDGE_API.md).
+Full contract: [`docs/MC_BRIDGE_API.md`](docs/MC_BRIDGE_API.md).
 
-### Instalasi plugin MeonMCBridge
+### MeonMCBridge installation
 
-Plugin: **MeonMCBridge 2.2.0** — [**<LINK_CURSEFORGE_ANDA>**](<LINK_CURSEFORGE_ANDA>)
+Plugin: **MeonMCBridge 2.2.0** — **<YOUR_CURSEFORGE_LINK>**
 
-1. Unduh `MeonMCBridge-2.2.0.jar` dari CurseForge atau build dari source.
-2. Salin JAR ke folder `plugins/` server Paper/Spigot 1.20+.
-3. Restart server.
-4. Buka `plugins/MeonMCBridge/config.yml`.
-5. Isi `bot-url`, `token`, dan opsional `secret`.
-6. Jalankan `/meonbridge reload`, lalu `/meonbridge status`.
-7. Di WhatsApp owner: `.server group` di grup tujuan, lalu `.server test join`.
+1. Download `MeonMCBridge-2.2.0.jar` from CurseForge or build it from source.
+2. Copy the JAR into the `plugins/` folder of a Paper/Spigot 1.20+ server.
+3. Restart the server.
+4. Open `plugins/MeonMCBridge/config.yml`.
+5. Set `bot-url`, `token`, and optionally `secret`.
+6. Run `/meonbridge reload`, then `/meonbridge status`.
+7. In the owner's WhatsApp: `.server group` in the target group, then `.server test join`.
 
 ```yaml
-bot-url: "http://IP_VM_ANDA:3000"
-token: "TOKEN_DARI_MC_BRIDGE_TOKEN"
-secret: ""            # opsional, samakan dengan MC_BRIDGE_SECRET
+bot-url: "http://YOUR_VM_IP:3000"
+token: "TOKEN_FROM_MC_BRIDGE_TOKEN"
+secret: ""
 server-name: "SMP Meon"
-heartbeat-seconds: 30 # maksimal 60
+heartbeat-seconds: 30
 poll-seconds: 2
 send-join: true
 send-leave: true
@@ -474,44 +474,45 @@ http-timeout-seconds: 10
 debug: false
 ```
 
-Ambil token dengan `.server token show` di chat pribadi owner, lalu:
+Get the token with `.server token show` in the owner's private chat, then:
 
 ```text
 /meonbridge token <token>
-/meonbridge url http://IP_VM_ANDA:3000
+/meonbridge url http://YOUR_VM_IP:3000
 /meonbridge reload
 /meonbridge status
 /meonbridge ping
 /meonbridge test
 ```
 
-Command plugin:
+Plugin commands:
 
-| Command | Fungsi | Permission |
+| Command | Purpose | Permission |
 | --- | --- | --- |
-| `/meonbridge status` | URL, token, HMAC, heartbeat, player | `meonbridge.admin` |
+| `/meonbridge status` | URL, token, HMAC, heartbeat, and players | `meonbridge.admin` |
 | `/meonbridge reload` | Reload config | `meonbridge.admin` |
-| `/meonbridge test` | Kirim event join palsu | `meonbridge.admin` |
-| `/meonbridge ping` | Tes koneksi ke bot | `meonbridge.admin` |
-| `/meonbridge token <token>` | Simpan token | `meonbridge.admin` |
-| `/meonbridge url <url>` | Simpan URL bot | `meonbridge.admin` |
-| `/wa <pesan>` | Kirim pesan ke WhatsApp | `meonbridge.wa` (default true) |
+| `/meonbridge test` | Send a fake join event | `meonbridge.admin` |
+| `/meonbridge ping` | Test the connection to the bot | `meonbridge.admin` |
+| `/meonbridge token <token>` | Save the token | `meonbridge.admin` |
+| `/meonbridge url <url>` | Save the bot URL | `meonbridge.admin` |
+| `/wa <message>` | Send a message to WhatsApp | `meonbridge.wa` (default true) |
 
-Catatan output `.server cmd`: plugin memakai sender proxy yang menangkap `sendMessage`. Sebagian besar command vanilla/plugin umum tertangkap, tetapi plugin yang menulis langsung ke console/log bisa menghasilkan output kosong walaupun command berhasil.
+`.server cmd` output note: the plugin uses a sender proxy that captures `sendMessage`. Most vanilla/common plugin commands are captured, but plugins that write directly to the console/log may produce empty output even when the command succeeds.
 
-Build dari source:
+Build from source:
 
 ```bash
 cd deploy/mc-plugin-java
 mvn -q package
-# hasil: target/MeonMCBridge-2.2.0.jar
 ```
 
-Dokumentasi plugin lengkap dan teks siap tempel CurseForge:
-[`deploy/mc-plugin-java/README.md`](deploy/mc-plugin-java/README.md) dan
+The output is `target/MeonMCBridge-2.2.0.jar`.
+
+Full plugin documentation and the ready-to-paste CurseForge text:
+[`deploy/mc-plugin-java/README.md`](deploy/mc-plugin-java/README.md) and
 [`deploy/mc-plugin-java/CURSEFORGE.md`](deploy/mc-plugin-java/CURSEFORGE.md).
 
-## Deploy 24/7
+## 24/7 deployment
 
 ### Docker
 
@@ -525,97 +526,96 @@ docker run -d --name meon-bot --env-file .env \
 
 ### Google Cloud
 
-Panduan lengkap: [`docs/DEPLOY_GCP.md`](docs/DEPLOY_GCP.md).
+Full guide: [`docs/DEPLOY_GCP.md`](docs/DEPLOY_GCP.md).
 
 ```bash
 cp deploy/gcp/config.env.example deploy/gcp/config.env
-# isi PROJECT_ID dan MC_SERVER_CIDR
 bash deploy/gcp/deploy.sh
 ```
 
-Script menyiapkan VM e2-micro Always Free, firewall bridge, service systemd, dan token bridge. Update kode:
+The script provisions an Always Free e2-micro VM, bridge firewall, systemd service, and bridge token. Update the code with:
 
 ```bash
 bash deploy/gcp/update.sh
 ```
 
-### Catatan bridge publik
+### Public bridge notes
 
-Jika bot dan server Minecraft berbeda mesin, buka port bridge hanya untuk IP server Minecraft. Jangan mengekspos bridge tanpa token. Untuk produksi, gunakan `MC_BRIDGE_SECRET` (HMAC) dan reverse proxy HTTPS bila memungkinkan.
+If the bot and Minecraft server run on different machines, open the bridge port only to the Minecraft server IP. Never expose the bridge without a token. For production, use `MC_BRIDGE_SECRET` (HMAC) and an HTTPS reverse proxy when possible.
 
-## Keamanan
+## Security
 
-- Jangan commit `.env`, `sesi/`, `storage/`, `backups/`, `tmp/`, `sesi-lama-*/`, atau file berisi token.
-- Jangan membagikan token bridge, API key AI, token CoC, atau service key Supabase.
-- Token bridge hanya untuk plugin; tampilkan hanya di chat pribadi owner.
-- Gunakan token acak: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
-- Batasi akses HTTP bridge dengan firewall.
-- Review `.gitignore` sebelum push ke GitHub.
+- Never commit `.env`, `sesi/`, `storage/`, `backups/`, `tmp/`, `sesi-lama-*/`, or any file containing tokens.
+- Never share the bridge token, AI API key, CoC token, or Supabase service key.
+- The bridge token is only for the plugin; show it only in the owner's private chat.
+- Use a random token: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+- Restrict HTTP bridge access with a firewall.
+- Review `.gitignore` before pushing to GitHub.
 
 ## Troubleshooting
 
-| Gejala | Penyebab umum |
+| Symptom | Common cause |
 | --- | --- |
-| `Terputus. Status: 440` | Sesi dipakai proses lain; hentikan instance ganda |
-| `Terputus. Status: 401` | Sesi logout; hapus `sesi/` lalu pairing ulang |
-| Pairing tidak muncul | `BOT_NUMBER` salah atau sesi lama masih ada |
-| Stiker/audio gagal | `ffmpeg` tidak tersedia; set `FFMPEG_PATH` |
-| Downloader YouTube gagal | yt-dlp/Python tidak ada atau butuh cookies |
-| `!upload` gagal | Empat variabel upload/Supabase belum lengkap |
-| CoC error 403 | Token tidak di-whitelist ke IP publik bot |
-| Plugin HTTP 401 | Token plugin berbeda dari `MC_BRIDGE_TOKEN` |
-| Plugin HTTP 401 saat HMAC aktif | `secret` berbeda atau timestamp > 5 menit |
-| Plugin HTTP 429 | Rate limit; naikkan `MC_BRIDGE_RATE_LIMIT` |
-| Join/leave tidak masuk | `send-join`/`send-leave` false atau `.server join off` |
-| `.rvo` gagal | Media lama sudah dibuka/404 atau tidak ada di cache |
-| Output `.server cmd` kosong | Command menulis langsung ke console, bukan ke sender |
+| `Disconnected. Status: 440` | The session is used by another process; stop duplicate instances |
+| `Disconnected. Status: 401` | Session logged out; delete `sesi/` and pair again |
+| Pairing code does not appear | Wrong `BOT_NUMBER` or an old session still exists |
+| Sticker/audio fails | `ffmpeg` is missing; set `FFMPEG_PATH` |
+| YouTube downloader fails | yt-dlp/Python is missing or cookies are required |
+| `!upload` fails | One of the four upload/Supabase variables is missing |
+| CoC error 403 | The token is not allowlisted for the bot's public IP |
+| Plugin HTTP 401 | The plugin token differs from `MC_BRIDGE_TOKEN` |
+| Plugin HTTP 401 with HMAC enabled | `secret` differs or the timestamp is older than 5 minutes |
+| Plugin HTTP 429 | Rate limit; increase `MC_BRIDGE_RATE_LIMIT` |
+| Join/leave events missing | `send-join`/`send-leave` is false or `.server join off` was used |
+| `.rvo` fails | Old media was already opened/404 or is not cached |
+| Empty `.server cmd` output | The command writes directly to the console, not to the sender |
 
-## Struktur proyek
+## Project structure
 
 ```text
 bot/
-├── index.js                 # Entry point: koneksi, plugin, database, scheduler
-├── config.js                # Konfigurasi runtime
+├── index.js
+├── config.js
 ├── src/
-│   ├── connection.js        # WhatsApp, pairing, reconnect
-│   ├── handler.js           # Dispatch pesan, permission, cooldown, limit
-│   ├── database/            # lowdb
+│   ├── connection.js
+│   ├── handler.js
+│   ├── database/
 │   └── lib/
-│       ├── plugins.js       # Loader/registry plugin
-│       ├── serialize.js     # Objek pesan `m`, download, cache view-once
-│       ├── viewOnceCache.js # Cache media view-once
-│       ├── mcBridge.js      # HTTP bridge Minecraft
-│       ├── mcNews.js        # Berita Minecraft
-│       ├── coc.js           # Helper Clash of Clans
-│       ├── downloader.mjs   # ScriptMind + yt-dlp
-│       ├── social.mjs       # Pencarian dan stalker
-│       ├── info.mjs         # Cuaca dan gempa
-│       └── games.mjs        # Game cepat
+│       ├── plugins.js
+│       ├── serialize.js
+│       ├── viewOnceCache.js
+│       ├── mcBridge.js
+│       ├── mcNews.js
+│       ├── coc.js
+│       ├── downloader.mjs
+│       ├── social.mjs
+│       ├── info.mjs
+│       └── games.mjs
 ├── plugins/
-│   ├── main/                # menu, infobot, ping, runtime, owner
-│   ├── download/            # downloader
-│   ├── search/              # search, yts, stalk
-│   ├── info/                # cuaca, gempa, jadwal
-│   ├── fun/                 # dadu, koin, slot, suit
-│   ├── game/                # mini app HTML
-│   ├── group/               # alat grup
-│   ├── owner/               # owner, server, sendmsg, sendwarn
-│   ├── tools/               # stiker, konversi, upload, cskin, rvo
-│   └── utility/             # profile, sticker, coc, mc
+│   ├── main/
+│   ├── download/
+│   ├── search/
+│   ├── info/
+│   ├── fun/
+│   ├── game/
+│   ├── group/
+│   ├── owner/
+│   ├── tools/
+│   └── utility/
 ├── deploy/
-│   ├── gcp/                 # deploy VM
-│   └── mc-plugin-java/      # MeonMCBridge
+│   ├── gcp/
+│   └── mc-plugin-java/
 ├── docs/
 │   ├── MC_BRIDGE_API.md
 │   └── DEPLOY_GCP.md
 ├── assets/
 ├── bin/
-├── sesi/                    # JANGAN di-commit
-├── storage/                 # JANGAN di-commit
+├── sesi/
+├── storage/
 ├── .env.example
 └── package.json
 ```
 
-## Lisensi
+## License
 
-ISC — lihat metadata `package.json`. Plugin MeonMCBridge didistribusikan untuk server Paper/Spigot 1.20+ dan membutuhkan bot Meon yang berjalan.
+ISC — see the `package.json` metadata. MeonMCBridge is distributed for Paper/Spigot 1.20+ servers and requires a running Meon bot.

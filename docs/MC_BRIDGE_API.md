@@ -1,45 +1,45 @@
 # MC Bridge API v2
 
-HTTP bridge antara plugin Minecraft dan bot WhatsApp. Default listen:
-`0.0.0.0:3000` (`MC_BRIDGE_PORT` atau `PORT`).
+HTTP bridge between the Minecraft plugin and the WhatsApp bot. Default listen address:
+`0.0.0.0:3000` (`MC_BRIDGE_PORT` or `PORT`).
 
-## Autentikasi
+## Authentication
 
-Semua endpoint kecuali `/health` dan `/` membutuhkan:
+Every endpoint except `/health` and `/` requires:
 
 ```http
 Authorization: Bearer <MC_BRIDGE_TOKEN>
 ```
 
-Alternatif: `X-MC-Token: <MC_BRIDGE_TOKEN>`.
+Alternative: `X-MC-Token: <MC_BRIDGE_TOKEN>`.
 
-Kalau `MC_BRIDGE_SECRET` diisi, request **POST** juga wajib mengirim:
+If `MC_BRIDGE_SECRET` is set, **POST** requests must also send:
 
 ```http
 X-MC-Timestamp: <unix-seconds>
 X-MC-Signature: <hex HMAC-SHA256(secret, timestamp + "." + rawBody)>
 ```
 
-Timestamp harus dalam ±5 menit. GET hanya butuh token.
+The timestamp must be within ±5 minutes. GET requests only need the token.
 
-Token dan secret disimpan di `.env` bot (`/etc/meon-bot.env` di VM).
-Jangan pernah mengirim token ke grup WhatsApp.
+The token and secret are stored in the bot's `.env` (`/etc/meon-bot.env` on the VM).
+Never send the token to a WhatsApp group.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Fungsi |
+| Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/health` | Health check tanpa auth |
-| `GET` | `/api/minecraft/status` | Status + statistik bridge (auth) |
-| `POST` | `/api/minecraft/event` | Kirim event server/player |
-| `GET` | `/api/minecraft/commands` | Plugin polling command dari bot |
-| `POST` | `/api/minecraft/command-result` | Plugin mengirim hasil command |
+| `GET` | `/health` | Health check without auth |
+| `GET` | `/api/minecraft/status` | Bridge status + statistics (auth) |
+| `POST` | `/api/minecraft/event` | Send server/player events |
+| `GET` | `/api/minecraft/commands` | Plugin polls commands from the bot |
+| `POST` | `/api/minecraft/command-result` | Plugin sends command results |
 
 ## `POST /api/minecraft/event`
 
-Body JSON. Field umum: `event`, `server`.
+JSON body. Common fields: `event`, `server`.
 
-### Event player
+### Player events
 
 ```json
 {
@@ -59,7 +59,7 @@ Body JSON. Field umum: `event`, `server`.
 }
 ```
 
-`leave` memakai field yang sama, ditambah `sessionSeconds`:
+`leave` uses the same fields plus `sessionSeconds`:
 
 ```json
 {
@@ -76,13 +76,13 @@ Body JSON. Field umum: `event`, `server`.
 }
 ```
 
-`id` bersifat opsional tetapi sangat disarankan. ID yang sama dalam 5 menit
-dianggap duplikat dan tidak dikirim dua kali.
+`id` is optional but strongly recommended. The same ID within 5 minutes is
+treated as a duplicate and is not sent twice.
 
-Platform `bedrock` akan menampilkan label Geyser. Field opsional lain:
+The `bedrock` platform displays a Geyser label. Other optional fields:
 `xuid`, `dimension`, `health`, `motd`.
 
-### Event status
+### Status events
 
 ```json
 {
@@ -97,23 +97,23 @@ Platform `bedrock` akan menampilkan label Geyser. Field opsional lain:
 }
 ```
 
-Nilai `status`: `online`, `starting`, `stopping`, `error`.
-Alias event: `heartbeat`, `ping` (sama dengan `status`), `offline`/`shutdown`/`stop`,
+`status` values: `online`, `starting`, `stopping`, `error`.
+Event aliases: `heartbeat`, `ping` (same as `status`), `offline`/`shutdown`/`stop`,
 `starting`/`start`, `stopping`, `error`.
 
-Respons sukses:
+Success response:
 
 ```json
 { "ok": true, "sent": true }
 ```
 
-Respons saat fitur/grup belum diatur tetap `200`:
+The response is still `200` when the feature/group is not configured:
 
 ```json
 { "ok": true, "ignored": "mcGroup belum diatur" }
 ```
 
-Duplikat:
+Duplicate:
 
 ```json
 { "ok": true, "duplicate": true }
@@ -121,28 +121,28 @@ Duplikat:
 
 ## `GET /api/minecraft/commands`
 
-Plugin polling setiap beberapa detik. Respons:
+The plugin polls every few seconds. Response:
 
 ```json
 {
   "ok": true,
   "command": {
     "id": "lz3k2-1-9f2a1b3c",
-    "command": "say Halo dari WhatsApp",
+    "command": "say Hello from WhatsApp",
     "attempt": 1
   },
   "status": { "online": true, "queue": 0, "pending": 1 }
 }
 ```
 
-Kalau tidak ada command:
+When there is no command:
 
 ```json
 { "ok": true, "command": null, "status": { "online": true } }
 ```
 
-Command yang belum di-ack dalam 15 detik akan dikirim ulang, maksimal 3 kali.
-Setelah itu bot melaporkan gagal ke pengguna WhatsApp.
+A command that is not acknowledged within 15 seconds is resent, up to 3 times.
+After that, the bot reports the failure to the WhatsApp user.
 
 ## `POST /api/minecraft/command-result`
 
@@ -150,11 +150,11 @@ Setelah itu bot melaporkan gagal ke pengguna WhatsApp.
 {
   "id": "lz3k2-1-9f2a1b3c",
   "success": true,
-  "output": "Halo dari WhatsApp"
+  "output": "Hello from WhatsApp"
 }
 ```
 
-`output` dipotong menjadi 8000 karakter. Respons: `{ "ok": true }`.
+`output` is truncated to 8000 characters. Response: `{ "ok": true }`.
 
 ## `GET /api/minecraft/status`
 
@@ -190,22 +190,22 @@ Setelah itu bot melaporkan gagal ke pengguna WhatsApp.
 }
 ```
 
-## Kode error
+## Error codes
 
-| Status | Arti |
+| Status | Meaning |
 |---|---|
-| `400` | JSON/field tidak valid |
-| `401` | Token/signature salah atau timestamp kedaluwarsa |
+| `400` | Invalid JSON/field |
+| `401` | Wrong token/signature or expired timestamp |
 | `413` | Body > 64KB |
-| `429` | Rate limit per IP terlampaui (default 180/menit) |
-| `502` | Gagal mengirim ke WhatsApp |
-| `503` | Token belum diset atau bot WhatsApp belum terhubung |
+| `429` | Per-IP rate limit exceeded (default 180/minute) |
+| `502` | Failed to send to WhatsApp |
+| `503` | Token not set or the WhatsApp bot is not connected |
 
-## Contoh curl
+## curl examples
 
 ```bash
-TOKEN="token-dari-env"
-BASE="http://IP_VM:3000"
+TOKEN="token-from-env"
+BASE="http://VM_IP:3000"
 
 curl -s "$BASE/health"
 
@@ -221,11 +221,12 @@ curl -s "$BASE/api/minecraft/status" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-## Keamanan
+## Security
 
-- Batasi firewall port bridge hanya untuk IP server Minecraft.
-- Jangan buka port 22 ke publik; gunakan IAP atau SSH key.
-- Gunakan token acak minimal 32 byte.
-- Aktifkan `MC_BRIDGE_SECRET` kalau server Minecraft dan bot melewati jaringan
-  yang tidak sepenuhnya tepercaya.
-- Bridge tidak menyimpan token di log; hanya fingerprint 12 karakter.
+- Restrict the bridge port firewall to the Minecraft server IP only.
+- Do not expose port 22 publicly; use IAP or SSH keys.
+- Use a random token of at least 32 bytes.
+- Enable `MC_BRIDGE_SECRET` when the Minecraft server and bot communicate over a
+  network that is not fully trusted.
+- The bridge does not store the token in logs; it only stores a 12-character
+  fingerprint.

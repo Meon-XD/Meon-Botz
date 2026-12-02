@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>MeonMCBridge</name>
-    <description>Bridge event dan command Minecraft ke bot WhatsApp Meon</description>
+    <description>Bridges Minecraft events and commands to the Meon WhatsApp bot</description>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

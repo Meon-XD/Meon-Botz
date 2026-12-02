@@ -1,90 +1,90 @@
-# Panduan Instalasi Meon Bot
+# Meon Bot Installation Guide
 
-Panduan ini mencakup pemasangan di **Termux**, **Linux/VPS**, dan **Docker**.
+This guide covers installation on **Termux**, **Linux/VPS**, and **Docker**.
 
-## Kebutuhan sebelum mulai
+## Prerequisites
 
-| Kebutuhan | Wajib | Fungsi |
+| Requirement | Required | Purpose |
 | --- | --- | --- |
-| Node.js 20+ | Ya | Runtime bot |
-| npm | Ya | Install dependency |
-| Git | Ya | Clone/update repo |
-| ffmpeg | Sangat disarankan | Stiker, audio, video, voice note, Brat |
-| python3 | Sangat disarankan | Menjalankan `bin/yt-dlp` bawaan repo |
-| yt-dlp | Opsional | Alternatif downloader YouTube |
-| Akun WhatsApp | Ya | Pairing code |
-| Internet | Ya | Semua fitur online |
-| VPS Linux | Opsional | Operasi 24/7 lebih stabil |
+| Node.js 20+ | Yes | Bot runtime |
+| npm | Yes | Install dependencies |
+| Git | Yes | Clone/update the repository |
+| ffmpeg | Strongly recommended | Stickers, audio, video, voice notes, Brat |
+| python3 | Strongly recommended | Runs the bundled `bin/yt-dlp` |
+| yt-dlp | Optional | Alternative YouTube downloader |
+| WhatsApp account | Yes | Pairing code |
+| Internet | Yes | All online features |
+| Linux VPS | Optional | More stable 24/7 operation |
 
-Cek versi Node:
+Check the Node.js version:
 
 ```bash
 node -v
 npm -v
 ```
 
-Cek kesiapan environment setelah instalasi:
+Check the environment after installation:
 
 ```bash
 npm run doctor
 ```
 
-## Instalasi di Termux
+## Termux installation
 
-### 1. Siapkan Termux
+### 1. Prepare Termux
 
 ```bash
 pkg update && pkg upgrade -y
 pkg install -y nodejs-lts git ffmpeg python
 ```
 
-Opsional, jika ingin mengakses file dari penyimpanan Android:
+Optional, if you need access to Android storage:
 
 ```bash
 termux-setup-storage
 ```
 
-Opsional, downloader YouTube versi sistem:
+Optional, system YouTube downloader:
 
 ```bash
 pkg install -y yt-dlp
 ```
 
-### 2. Clone repo
+### 2. Clone the repository
 
 ```bash
 git clone https://github.com/Meon-XD/Meon-Botz.git
 cd Meon-Botz
 ```
 
-Jika folder sudah ada dan ingin memperbarui:
+If the folder already exists and you want to update it:
 
 ```bash
 cd Meon-Botz
 git pull
 ```
 
-### 3. Install dependency
+### 3. Install dependencies
 
 ```bash
 npm install --omit=optional
 ```
 
-Jika gagal karena dependency native:
+If native dependencies fail:
 
 ```bash
 pkg install -y clang make pkg-config
 npm install --omit=optional
 ```
 
-### 4. Buat `.env`
+### 4. Create `.env`
 
 ```bash
 cp .env.example .env
 nano .env
 ```
 
-Isi minimal:
+Minimum values:
 
 ```env
 OWNER_NUMBER=6281234567890
@@ -95,24 +95,24 @@ SESSION_PATH=./sesi
 DEFAULT_CITY=Jakarta
 ```
 
-Ganti nomor dengan nomor asli. Jangan pakai token dummy untuk layanan berbayar/API.
+Replace the numbers with real numbers. Do not use dummy tokens for paid/API services.
 
-### 5. Cek lalu jalankan
+### 5. Check and start
 
 ```bash
 npm run doctor
 npm start
 ```
 
-Saat pertama kali, masukkan nomor bot saat diminta lalu ambil **pairing code** di WhatsApp:
+On the first run, enter the bot number when prompted, then use the **pairing code** in WhatsApp:
 
 ```text
 Settings > Linked devices > Link a device > Link with phone number instead
 ```
 
-### 6. Menjalankan lama di Termux
+### 6. Run long-term on Termux
 
-Gunakan `tmux`:
+Use `tmux`:
 
 ```bash
 pkg install -y tmux
@@ -121,40 +121,40 @@ cd ~/Meon-Botz
 npm start
 ```
 
-Keluar tanpa menghentikan bot: tekan `Ctrl+b`, lalu `d`.
+Detach without stopping the bot: press `Ctrl+b`, then `d`.
 
-Kembali ke sesi:
+Reattach to the session:
 
 ```bash
 tmux attach -t meon
 ```
 
-Hentikan bot: tekan `Ctrl+c` di dalam sesi.
+Stop the bot: press `Ctrl+c` inside the session.
 
-## Instalasi di Linux / Ubuntu / Debian / VPS
+## Linux / Ubuntu / Debian / VPS installation
 
-### 1. Install paket dasar
+### 1. Install base packages
 
 ```bash
 sudo apt update
 sudo apt install -y git curl ffmpeg python3
 ```
 
-Jika Node.js belum terpasang atau versinya < 20:
+If Node.js is missing or older than 20:
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
-Atau gunakan Node 22:
+Or use Node 22:
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
-### 2. Clone dan install
+### 2. Clone and install
 
 ```bash
 git clone https://github.com/Meon-XD/Meon-Botz.git
@@ -166,22 +166,22 @@ npm run doctor
 npm start
 ```
 
-Jika ingin memakai `ffmpeg-static`/`youtube-dl-exec` bawaan npm:
+To use the npm-bundled `ffmpeg-static`/`youtube-dl-exec`:
 
 ```bash
 npm ci
 ```
 
-### 3. Menjalankan sebagai service systemd
+### 3. Run as a systemd service
 
-Contoh service user:
+Example user service:
 
 ```bash
 mkdir -p ~/.config/systemd/user
 nano ~/.config/systemd/user/meon-bot.service
 ```
 
-Isi:
+Contents:
 
 ```ini
 [Unit]
@@ -200,7 +200,7 @@ RestartSec=5
 WantedBy=default.target
 ```
 
-Aktifkan:
+Enable it:
 
 ```bash
 systemctl --user daemon-reload
@@ -209,9 +209,9 @@ systemctl --user status meon-bot.service
 journalctl --user -u meon-bot.service -f
 ```
 
-Ganti `/home/USER/Meon-Botz` dengan path asli.
+Replace `/home/USER/Meon-Botz` with the real path.
 
-## Instalasi dengan Docker
+## Docker installation
 
 ```bash
 git clone https://github.com/Meon-XD/Meon-Botz.git
@@ -228,20 +228,20 @@ docker run -d --name meon-bot --restart unless-stopped \
   meon-bot
 ```
 
-Lihat log:
+View logs:
 
 ```bash
 docker logs -f meon-bot
 ```
 
-Stop/hapus:
+Stop/remove:
 
 ```bash
 docker stop meon-bot
 docker rm meon-bot
 ```
 
-## Update bot
+## Update the bot
 
 ```bash
 cd Meon-Botz
@@ -251,48 +251,49 @@ npm run doctor
 npm start
 ```
 
-Jika memakai service:
+If using a service:
 
 ```bash
 systemctl --user restart meon-bot.service
 ```
 
-Jika memakai Docker:
+If using Docker:
 
 ```bash
 docker stop meon-bot
 docker rm meon-bot
 docker build -t meon-bot .
-# jalankan lagi perintah docker run di atas
 ```
 
-## Backup dan pindah server
+Then run the `docker run` command again.
 
-Simpan file/folder ini:
+## Backup and server migration
+
+Keep these files/folders:
 
 - `.env`
 - `sesi/`
 - `src/database/`
-- `storage/` jika ada konfigurasi penting
+- `storage/` if it contains important configuration
 
-Jangan simpan `.env` dan `sesi/` ke repo GitHub.
+Never store `.env` or `sesi/` in a GitHub repository.
 
-## Troubleshooting instalasi
+## Installation troubleshooting
 
-| Masalah | Solusi |
+| Problem | Solution |
 | --- | --- |
-| `node -v` < 20 | Install Node 20+ (`nodejs-lts` di Termux) |
-| `npm install` gagal | Pasang `clang make pkg-config`, lalu ulang dengan `--omit=optional` |
-| `ffmpeg tidak ada` | Pasang `ffmpeg` atau `npm i ffmpeg-static` |
-| `yt-dlp tidak ada` | Pasang `python` + `yt-dlp`, atau biarkan `bin/yt-dlp` dipakai |
-| `Terputus. Status: 440` | Hentikan instance lain; hapus `sesi/` lalu pairing ulang |
-| `Terputus. Status: 401` | Sesi logout; hapus `sesi/` lalu pairing ulang |
-| Tidak bisa mengetik `.env` | Install `nano`, atau gunakan editor lain |
-| HP sleep dan bot mati | Nonaktifkan battery optimization untuk Termux, atau pakai VPS |
+| `node -v` < 20 | Install Node 20+ (`nodejs-lts` on Termux) |
+| `npm install` fails | Install `clang make pkg-config`, then retry with `--omit=optional` |
+| `ffmpeg not found` | Install `ffmpeg` or run `npm i ffmpeg-static` |
+| `yt-dlp not found` | Install `python` + `yt-dlp`, or keep using `bin/yt-dlp` |
+| `Disconnected. Status: 440` | Stop other instances; delete `sesi/` and pair again |
+| `Disconnected. Status: 401` | Session logged out; delete `sesi/` and pair again |
+| Cannot edit `.env` | Install `nano`, or use another editor |
+| Phone sleeps and the bot stops | Disable battery optimization for Termux, or use a VPS |
 
-## Plugin Minecraft
+## Minecraft plugin
 
-Untuk memasang plugin server Minecraft, baca:
+To install the Minecraft server plugin, read:
 
 - [`deploy/mc-plugin-java/README.md`](../deploy/mc-plugin-java/README.md)
 - [`deploy/mc-plugin-java/CURSEFORGE.md`](../deploy/mc-plugin-java/CURSEFORGE.md)

@@ -6,9 +6,9 @@
 ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![License](https://img.shields.io/badge/License-ISC-blue?style=for-the-badge)
 
-**🤖 Bot WhatsApp Multi-Device yang Powerful, Cantik, dan Mudah Dikustomisasi!**
+**🤖 A powerful, beautiful, and customizable multi-device WhatsApp bot!**
 
-[📖 Documentation](#-quick-start) • [🐛 Report Bug](../../issues) • [💡 Request Feature](../../issues)
+[📖 Documentation](#-quick-start) • [🐛 Report Bug](https://github.com/Meon-XD/Meon-Botz/issues) • [💡 Request Feature](https://github.com/Meon-XD/Meon-Botz/issues)
 
 </div>
 
@@ -21,13 +21,13 @@
 <td width="50%">
 
 ### 🔌 Modular Plugin System
-Setiap fitur adalah plugin terpisah. Tambah, hapus, atau modifikasi fitur dengan mudah tanpa sentuh kode inti.
+Every feature is a separate plugin. Add, remove, or modify features easily without touching the core code.
 
 </td>
 <td width="50%">
 
 ### 📱 Pairing Code Support
-Login tanpa scan QR Code! Cukup masukkan nomor WhatsApp dan kode pairing.
+Log in without scanning a QR code. Just enter your WhatsApp number and the pairing code.
 
 </td>
 </tr>
@@ -35,13 +35,13 @@ Login tanpa scan QR Code! Cukup masukkan nomor WhatsApp dan kode pairing.
 <td width="50%">
 
 ### 🎨 Premium UI Design
-Menu dengan unicode box drawing, verified badge, dan tampilan yang profesional.
+Menus with Unicode box drawing, verified badges, and a professional look.
 
 </td>
 <td width="50%">
 
 ### 🛡️ Anti-Crash System
-Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk review.
+Errors do not stop the bot. It keeps running and errors are logged for review.
 
 </td>
 </tr>
@@ -55,21 +55,21 @@ Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk revie
 
 | Feature | Description |
 |---------|-------------|
-| **WhatsApp Multi-Device** | Koneksi stabil menggunakan Baileys library |
-| **Pairing Code** | Login tanpa QR Code, cukup masukkan kode |
-| **Auto Reconnect** | Otomatis menyambung ulang jika terputus |
-| **Graceful Shutdown** | Data tersimpan aman saat bot dimatikan |
-| **Dev Mode** | Hot reload plugin tanpa restart bot |
+| **WhatsApp Multi-Device** | Stable connection using the Baileys library |
+| **Pairing Code** | Log in without a QR code; just enter the code |
+| **Auto Reconnect** | Reconnects automatically when the connection drops |
+| **Graceful Shutdown** | Data is saved safely when the bot stops |
+| **Dev Mode** | Hot reload plugins without restarting the bot |
 
 ### 🎨 UI/UX Enhancements
 
 | Feature | Description |
 |---------|-------------|
-| **Futuristic Console** | Logger dengan ASCII art dan warna keren |
-| **Box-Style Logs** | Log terstruktur dengan unicode box drawing |
-| **Premium Menu** | Menu dengan verified badge dan status broadcast |
-| **Detailed Ping** | Info CPU, memory, dan system lengkap |
-| **Rich Runtime** | Statistik dan performance metrics |
+| **Futuristic Console** | Logger with ASCII art and stylish colors |
+| **Box-Style Logs** | Structured logs with Unicode box drawing |
+| **Premium Menu** | Menu with verified badges and broadcast status |
+| **Detailed Ping** | Full CPU, memory, and system information |
+| **Rich Runtime** | Statistics and performance metrics |
 
 ### 🔌 Plugins Included
 
@@ -78,11 +78,11 @@ Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk revie
 
 | Plugin | Alias | Description |
 |--------|-------|-------------|
-| `menu` | - | Menu utama dengan UI premium |
-| `infobot` | `info` | Informasi lengkap bot |
+| `menu` | - | Main menu with premium UI |
+| `infobot` | `info` | Full bot information |
 | `ping` | `p`, `speed` | Response time + system info |
-| `runtime` | `uptime`, `rt` | Uptime dengan metrics |
-| `owner` | `creator` | Kontak owner |
+| `runtime` | `uptime`, `rt` | Uptime with metrics |
+| `owner` | `creator` | Owner contact |
 
 </details>
 
@@ -91,10 +91,10 @@ Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk revie
 
 | Plugin | Description |
 |--------|-------------|
-| `broadcast` | Kirim pesan ke semua user |
-| `listowner` | Daftar owner |
-| `listprem` | Daftar premium user |
-| `setmode` | Ubah mode bot |
+| `broadcast` | Send a message to all users |
+| `listowner` | List owners |
+| `listprem` | List premium users |
+| `setmode` | Change the bot mode |
 
 </details>
 
@@ -103,8 +103,8 @@ Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk revie
 
 | Plugin | Alias | Description |
 |--------|-------|-------------|
-| `sticker` | `s`, `stiker` | Buat sticker dari gambar/video |
-| `profile` | `me` | Lihat profil user |
+| `sticker` | `s`, `stiker` | Create stickers from images/videos |
+| `profile` | `me` | View a user profile |
 
 </details>
 
@@ -113,8 +113,8 @@ Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk revie
 
 | Plugin | Description |
 |--------|-------------|
-| `dice` | Lempar dadu |
-| `flip` | Lempar koin |
+| `dice` | Roll dice |
+| `flip` | Flip a coin |
 
 </details>
 
@@ -122,30 +122,24 @@ Error tidak akan menghentikan bot. Bot tetap jalan dan error dicatat untuk revie
 
 | Library | Description |
 |---------|-------------|
-| `serialize.js` | 50+ message properties untuk handling pesan |
-| `sockHelper.js` | Helper untuk kirim sticker, file, kontak |
-| `exif.js` | Handle metadata sticker (packname, author) |
+| `serialize.js` | 50+ message properties for message handling |
+| `sockHelper.js` | Helpers to send stickers, files, and contacts |
+| `exif.js` | Sticker metadata handling (packname, author) |
 | `colors.js` | Custom futuristic console logger |
-| `database.js` | JSON database untuk users, groups, stats |
+| `database.js` | JSON database for users, groups, and stats |
 
 ---
 
 ## 📦 Installation
 
 ```bash
-# Clone repository
 git clone https://github.com/username/ourin-ai.git
 cd ourin-ai
-
-# Install dependencies
 npm install
-
-# Configure
-# Edit config.js - ganti nomor owner!
-
-# Run
 npm start
 ```
+
+Before starting, edit `config.js` and replace the owner number.
 
 ---
 
@@ -201,13 +195,13 @@ See [CHANGELOG.md](./CHANGELOG.md) for detailed changes.
 
 ## 📄 License
 
-This project is licensed under the **ISC License** - see the [LICENSE](./LICENSE) file for details.
+This project is licensed under the **ISC License** - see the `license` field in [package.json](./package.json) for details.
 
 ---
 
 <div align="center">
 
-**Made with ❤️ by Ourin-AI Team**
+**Made with ❤️ by the Ourin-AI Team**
 
 ⭐ Star this repo if you find it useful!
 
