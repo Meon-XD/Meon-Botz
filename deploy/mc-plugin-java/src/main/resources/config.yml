@@ -1,0 +1,36 @@
+# URL bot WhatsApp (tanpa trailing slash).
+# Contoh lokal: http://127.0.0.1:3000
+# Contoh GCP   : http://IP_PUBLIK_VM:3000
+bot-url: "http://127.0.0.1:3000"
+
+# Samakan dengan MC_BRIDGE_TOKEN di .env bot.
+# Owner bisa lihat token lewat WhatsApp: .server token show (chat pribadi).
+# Atau dari konsol server: /meonbridge token <token>
+token: ""
+
+# Opsional. Kalau diisi, harus sama dengan MC_BRIDGE_SECRET di .env bot.
+# Mengaktifkan HMAC-SHA256 untuk request POST.
+secret: ""
+
+server-name: "Minecraft Server"
+
+# Kirim heartbeat status ke bot setiap N detik (maksimal 60).
+heartbeat-seconds: 30
+
+# Polling command dari bot setiap N detik.
+poll-seconds: 2
+
+send-join: true
+send-leave: true
+
+# Kirim daftar player online (nama, world, koordinat, ping) di heartbeat.
+send-player-list: true
+
+# Izinkan player memakai /wa <pesan> untuk mengirim pesan ke WhatsApp.
+allow-player-messages: true
+
+# Timeout HTTP request ke bot (detik).
+http-timeout-seconds: 10
+
+# Log detail ke console server.
+debug: false

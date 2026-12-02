@@ -1,0 +1,25 @@
+[Unit]
+Description=Meon WhatsApp Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=meon
+Group=meon
+WorkingDirectory=/opt/meon-bot
+EnvironmentFile=/etc/meon-bot.env
+ExecStart=/usr/bin/env node index.js
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=false
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=meon-bot
+
+[Install]
+WantedBy=multi-user.target

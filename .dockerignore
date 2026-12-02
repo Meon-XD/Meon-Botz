@@ -1,0 +1,15 @@
+.env
+.git
+.gitignore
+.railwayignore
+.dockerignore
+Dockerfile
+node_modules
+sesi
+storage
+backups
+tmp
+*.log
+VEMZO.zip
+src/database/db.json
+src/database/*.bak
